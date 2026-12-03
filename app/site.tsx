@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import raw from './site-data.json';
 import { SiteNav } from './site-nav';
 
@@ -20,7 +20,7 @@ const homeSections:Record<number,string>={3:'Нэвтрүүлгийн онцло
 function Sunrise({className=''}:{className?:string}){return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 31a13 13 0 0 1 26 0M5 36h38M12 41h24M24 4v7M5 15l6 5M43 15l-6 5M2 29h6M40 29h6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/></svg>}
 function Brand({footer=false}:{footer?:boolean}){return <Link className={`brand ${footer?'footer-brand':''}`} href="/" aria-label="Сайн уу Улаанбаатар — нүүр хуудас"><img src={media(raw.logo.src)} alt="UBS телевиз" width="101" height="47"/><span className="brand-divider"/><span className="brand-name">Сайн уу, Улаанбаатар<span>HELLO ULAANBAATAR</span></span></Link>}
 function SectionHeading({title,label,id}:{title:string;label?:string;id?:string}){return <div className="section-title" id={id}><div><span className="section-overline">{label||'HELLO ULAANBAATAR'}</span><h2>{title}</h2></div><span className="section-rule" aria-hidden="true"/></div>}
-function QuickLinks(){const links=[{n:'01',title:'Танилцуулга',desc:'Нэвтрүүлгийн тухай',href:'#section-0'},{n:'02',title:'Видео, ярилцлага',desc:'Онцлох дугаарууд',href:'#section-5'},{n:'03',title:'Нэвтрүүлгийн булан',desc:'Мэдлэг, зөвлөгөө',href:'#section-10'},{n:'04',title:'Хөтөлбөр',desc:'Бүтэц, төлөвлөгөө',href:'#section-13'}];return <nav className="quick-nav" aria-label="Нүүр хуудасны агуулга">{links.map(l=><a key={l.n} href={l.href}><span className="quick-num">{l.n}</span><span><strong>{l.title}</strong><small>{l.desc}</small></span><span className="quick-arrow" aria-hidden="true">↗</span></a>)}</nav>}
+export function QuickLinks(){const links=[{n:'01',title:'Танилцуулга',desc:'Нэвтрүүлгийн тухай',href:'#section-0'},{n:'02',title:'Видео, ярилцлага',desc:'Онцлох дугаарууд',href:'#section-5'},{n:'03',title:'Нэвтрүүлгийн булан',desc:'Мэдлэг, зөвлөгөө',href:'#section-10'},{n:'04',title:'Хөтөлбөр',desc:'Бүтэц, төлөвлөгөө',href:'#section-13'}];return <nav className="quick-nav" aria-label="Нүүр хуудасны агуулга">{links.map(l=><a key={l.n} href={l.href}><span className="quick-num">{l.n}</span><span><strong>{l.title}</strong><small>{l.desc}</small></span><span className="quick-arrow" aria-hidden="true">↗</span></a>)}</nav>}
 
 export function Header({active}:{active:string}){
  return <><a className="skip" href="#main">Үндсэн агуулга руу</a>
@@ -72,4 +72,22 @@ function Hero({page}:{page:SitePage}){
  return <section className="sub-hero"><div className="shell sub-grid"><div><Link className="breadcrumb" href="/">Нүүр <span> / </span></Link><span className="breadcrumb">{page.title}</span><div className="hero-edition"><Sunrise/><span>HELLO ULAANBAATAR</span><span className="edition-line"/></div><h1>{page.title}</h1><p>{captions[page.slug]}</p></div><div className="sub-art"><img src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt={`${page.title} — эх сайтын баннер`} fetchPriority="high"/></div></div></section>;
 }
 function Footer(){return <footer className="footer"><div className="shell footer-grid"><div><Brand footer/><p>UBS телевизийн өглөөний хөтөлбөрийн албан ёсны вебсайт.</p><a className="footer-channel" href={channel} target="_blank" rel="noopener noreferrer">▶ YouTube сувгаар зочлох ↗</a></div><div><h3>Цэс</h3>{pages.map(p=><Link key={p.slug} href={route(p.slug)}>{p.title}</Link>)}</div><div><h3>Холбоо барих</h3><p>UBS телевизийн байр, Баянгол дүүрэг, 11-р хороо, Хасбаатарын гудамж 47.</p><a href="tel:+97611368108">(976) 11-368108</a><a href="tel:+97611300435">(976) 11-300435</a><a href={channel} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div><div className="shell footer-bottom"><span>© UBS TV · HELLO ULAANBAATAR</span><a href="https://sites.google.com/view/helloulaanbaatar/" target="_blank" rel="noopener noreferrer">Эх сайт ↗</a></div></footer>}
-export function Site({page}:{page:SitePage}){return <><Header active={page.slug}/><main id="main" className={page.slug===homeSlug?'morning-home':undefined}><Hero page={page}/><div className="shell main-content">{page.slug===homeSlug&&<QuickLinks/>}{page.slug==='company'&&<><div className="stats"><div><strong>1992</strong><span>UBS телевиз байгуулагдсан</span></div><div><strong>34 жил</strong><span>Эх сайтын танилцуулгаар</span></div><div><strong>2021</strong><span>Өглөөний хөтөлбөрийн эхлэл</span></div></div></>}{page.sections.map((s,i)=><SectionContent key={i} page={page} section={s} index={i}/>)}{page.slug===homeSlug&&<section className="next-page" aria-label="Дараагийн хуудас"><div><span className="next-eyebrow">ДАРААГИЙН ХУУДАС · 02</span><h2>Компанийн тухай</h2><p>UBS телевизийн түүх, зорилго, үнэт зүйлстэй танилцаарай.</p></div><Link className="button primary" href={route('company')}>Үргэлжлүүлэн унших <span aria-hidden>→</span></Link></section>}<NavigationCards active={page.slug}/></div></main><Footer/></>}
+// Shared section renderer; each route controls its own content composition.
+export function PageSections({page}:{page:SitePage}){
+ return <>{page.sections.map((section,index)=><SectionContent key={index} page={page} section={section} index={index}/>)}</>;
+}
+
+// Shared site chrome; route-specific content lives in each page.tsx.
+export function Site({page,children}:{page:SitePage;children:ReactNode}){
+ return <>
+  <Header active={page.slug}/>
+  <main id="main" className={page.slug===homeSlug?'morning-home':undefined}>
+   <Hero page={page}/>
+   <div className="shell main-content">
+    {children}
+    <NavigationCards active={page.slug}/>
+   </div>
+  </main>
+  <Footer/>
+ </>;
+}
