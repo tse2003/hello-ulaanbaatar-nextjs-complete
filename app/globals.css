@@ -83,3 +83,23 @@
 .schedule-scroll-hint{display:none}
 @media(max-width:800px){.schedule-scroll-hint{display:block;padding:10px 14px;background:#f0f6fa;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}.schedule-section{margin:30px 0 36px}.schedule-table thead th,.schedule-table tbody th,.schedule-table tbody td{padding:13px 15px}.schedule-table{font-size:13px}.schedule-card{border-radius:12px}.schedule-heading{padding-left:12px}}
 @media(max-width:430px){.schedule-heading p{font-size:13px}.schedule-kicker{font-size:9px;letter-spacing:.08em}}
+
+/* Sponsors — individual editable logo cards */
+.sponsors-section{margin:0 0 46px}
+.sponsors-heading{border-left:4px solid var(--gold);padding-left:15px;margin:0 0 22px}
+.sponsors-heading>span{display:block;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.11em;margin-bottom:7px}
+.sponsors-heading h2{font-size:clamp(24px,2.7vw,36px);color:var(--navy);font-weight:800;line-height:1.25}
+.sponsors-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sponsors-grid-featured{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sponsor-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;box-shadow:0 5px 20px #102d4908;transition:border-color .2s,box-shadow .2s,transform .2s}
+.sponsor-card:hover{transform:translateY(-3px);border-color:#a7c5d6;box-shadow:0 10px 26px #102d4912}
+.sponsor-card-featured{border-top:4px solid var(--gold)}
+.sponsor-logo{margin:14px 14px 0;min-width:0;min-height:150px;display:grid;place-items:center;background:#fff;border:1px solid #eaf0f4;border-radius:10px;padding:20px}
+.sponsor-logo img{display:block;width:100%;height:130px;object-fit:contain}
+.sponsor-card-featured .sponsor-logo{min-height:210px;padding:24px}
+.sponsor-card-featured .sponsor-logo img{height:190px}
+.sponsor-card h3{display:grid;place-items:center;text-align:center;min-height:76px;flex:1;padding:16px 20px;color:var(--navy);font-size:17px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.sponsor-card-featured h3{font-size:21px}
+@media(max-width:850px){.sponsors-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sponsor-logo{min-height:130px;padding:14px}.sponsor-logo img{height:110px}.sponsor-card-featured .sponsor-logo{min-height:170px;padding:16px}.sponsor-card-featured .sponsor-logo img{height:150px}}
+@media(max-width:540px){.sponsors-section{margin-bottom:32px}.sponsors-grid{gap:10px}.sponsor-card{border-radius:11px}.sponsor-logo{margin:8px 8px 0;padding:8px;min-height:92px}.sponsor-logo img{height:80px}.sponsor-card h3{font-size:13px;padding:11px 8px;min-height:65px}.sponsor-card-featured .sponsor-logo{min-height:112px;padding:10px}.sponsor-card-featured .sponsor-logo img{height:100px}.sponsor-card-featured h3{font-size:15px}}
+@media(max-width:340px){.sponsors-grid{grid-template-columns:1fr}}

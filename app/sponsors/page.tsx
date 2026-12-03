@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {Site, type SitePage, PageSections} from '../site';
+import {Site, type SitePage, media} from '../site';
 
 export const metadata:Metadata={title:"Ивээн тэтгэгч | Сайн уу Улаанбаатар"};
 
@@ -14,27 +14,100 @@ const page: SitePage = {
     "width": 1920,
     "height": 1080
   },
-  "sections": [
-    {
-      "columns": [
-        [
-          {
-            "kind": "image",
-            "src": "05cb3a92509049fef542a432fbfad70d.jpg",
-            "width": 1086,
-            "height": 1448,
-            "alt": ""
-          }
-        ]
-      ]
-    }
-  ],
+  "sections": [],
   "sourceFile": "_.html"
 };
 
-// Ивээн тэтгэгч
+// Ивээн тэтгэгч тус бүрийн зураг болон нэрийг эндээс шууд солино.
+// Зургийг public/media/ хавтаст хийж, media('зургийн-нэр.png') гэж бичнэ.
 export default function SponsorsPage(){
  return <Site page={page}>
-  <PageSections page={page}/>
+  <section className="sponsors-section" aria-labelledby="general-sponsors-title">
+   <div className="sponsors-heading">
+    <span>HELLO ULAANBAATAR · ХАМТЫН АЖИЛЛАГАА</span>
+    <h2 id="general-sponsors-title">Ерөнхий ивээн тэтгэгч</h2>
+   </div>
+   <div className="sponsors-grid sponsors-grid-featured">
+    {/* Ерөнхий ивээн тэтгэгч 1 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card sponsor-card-featured">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Гэгээнтэн корпораци</h3>
+    </div>
+
+    {/* Ерөнхий ивээн тэтгэгч 2 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card sponsor-card-featured">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Гэгээн өргөө хотхон</h3>
+    </div>
+   </div>
+  </section>
+
+  <section className="sponsors-section" aria-labelledby="sponsors-title">
+   <div className="sponsors-heading">
+    <span>HELLO ULAANBAATAR · ТҮНШ БАЙГУУЛЛАГУУД</span>
+    <h2 id="sponsors-title">Ивээн тэтгэгчид</h2>
+   </div>
+   <div className="sponsors-grid">
+    {/* Ивээн тэтгэгч 1 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Набажим ХХК</h3>
+    </div>
+
+    {/* Ивээн тэтгэгч 2 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Gobidara</h3>
+    </div>
+
+    {/* Ивээн тэтгэгч 3 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Эээн амар</h3>
+    </div>
+
+    {/* Ивээн тэтгэгч 4 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Баянгол дүүргийн Иргэдийн Төлөөлөгчдийн Хурал</h3>
+    </div>
+
+    {/* Ивээн тэтгэгч 5 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Mind Tech</h3>
+    </div>
+
+    {/* Ивээн тэтгэгч 6 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Хаан хониг</h3>
+    </div>
+
+    {/* Ивээн тэтгэгч 7 — src болон h3 доторх нэрийг солино. */}
+    <div className="sponsor-card">
+     <div className="sponsor-logo">
+      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+     </div>
+     <h3>Үр ундарх</h3>
+    </div>
+   </div>
+  </section>
  </Site>;
 }
