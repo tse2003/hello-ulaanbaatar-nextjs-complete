@@ -115,7 +115,7 @@ export function Site({page,children}:{page:SitePage;children:ReactNode}){
    <Hero page={page}/>
    <div className="shell main-content">
     {children}
-    <NavigationCards active={page.slug}/>
+    {/* <NavigationCards active={page.slug}/> */}
    </div>
   </main>
   <Footer/>
