@@ -28,8 +28,11 @@ export function Header({active}:{active:string}){
  <header className="header"><div className="shell header-inner"><Brand/><SiteNav active={active} items={pages.map(p=>({slug:p.slug,title:p.slug===homeSlug?'Нүүр':p.title,href:route(p.slug)}))}/><Link href="/partnership/" className="header-cta">Хамтран ажиллах <span aria-hidden="true">↗</span></Link></div></header></>;
 }
 function Picture({block,label,document=false}:{block:Block;label:string;document?:boolean}){
- const external=Boolean(block.href);
- return <a className={`photo ${document?'doc-photo':''}`} href={block.href || media(block.src)} target="_blank" rel="noopener noreferrer" aria-label={external?'YouTube хуудас нээх':`${label} — зургийг бүтэн хэмжээгээр нээх`}><img src={media(block.src)} width={block.width} height={block.height} alt={block.alt || label} loading="lazy"/><span className="zoom" aria-hidden>{external?'↗':'⤢'}</span></a>;
+ const className=`photo ${document?'doc-photo':''}`;
+ const picture=<img src={media(block.src)} width={block.width} height={block.height} alt={block.alt || label} loading="lazy"/>;
+ return block.href
+  ? <a className={className} href={block.href} target="_blank" rel="noopener noreferrer" aria-label="Гадаад холбоос нээх">{picture}</a>
+  : <div className={className}>{picture}</div>;
 }
 function Blocks({blocks,page,document=false}:{blocks:Block[];page:SitePage;document?:boolean}){
  const label=blocks.find(b=>b.kind==='heading'||b.kind==='text')?.text || page.title;
