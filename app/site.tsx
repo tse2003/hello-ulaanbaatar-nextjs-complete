@@ -43,9 +43,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const media = (name?:string) => `${base}/media/${name || ''}`;
 export const route = (slug:string) => slug === homeSlug ? '/' : `/${slug}/`;
 const channel='https://www.youtube.com/@%D0%A1%D0%B0%D0%B9%D0%BD%D1%83%D1%83%D0%A3%D0%BB%D0%B0%D0%B0%D0%BD%D0%B1%D0%B0%D0%B0%D1%82%D0%B0%D1%80';
-const cardArt:Record<string,string> = {company:'3586ef71b6d41b3eb981ff3d92356c6e.jpg',about:'ac40ee34738f132eedd7317da25186a5.jpg',team:'90c43547e6795f5cc2c9ed2caf2aa697.jpg',sponsors:'05cb3a92509049fef542a432fbfad70d.jpg','fashion-fitness':'f03236d07304b63b52875ba31dcde6ae.jpg',partnership:'6f4e95367b4bf17f982e25542ae4fcf6.jpg'};
 const captions:Record<string,string> = {company:'UBS телевизийн түүх, үнэт зүйл, зорилго',about:'Нэвтрүүлгийн тухай, зорилго, видео, хөтөлбөрийн бүтэц',team:'Продюсер, найруулагч, хөтлөгчид болон арын алба',sponsors:'Нэвтрүүлгийг дэмжигч байгууллагууд','fashion-fitness':'Нэвтрүүлгийн агуулга, булангууд, хөтөлбөр',partnership:'Хамтын ажиллагааны танилцуулга, материал'};
-const numbers=['01','02','03','04','05','06'];
 const homeSections:Record<number,string>={3:'Нэвтрүүлгийн онцлох агшнууд',5:'Онцлох видео, ярилцлага',7:'Мэдээ, сошиал контент',10:'Зөвлөгөө, мэдээллийн булангууд'};
 function Sunrise({className=''}:{className?:string}){return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 31a13 13 0 0 1 26 0M5 36h38M12 41h24M24 4v7M5 15l6 5M43 15l-6 5M2 29h6M40 29h6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/></svg>}
 function Brand({footer=false}:{footer?:boolean}){return <Link className={`brand ${footer?'footer-brand':''}`} href="/" aria-label="Сайн уу Улаанбаатар — нүүр хуудас"><span className="brand-logo"><img src={media(logo.src)} alt="UBS телевиз" width={logo.width} height={logo.height}/></span><span className="brand-divider"/><span className="brand-name">Сайн уу, Улаанбаатар<span>HELLO ULAANBAATAR</span></span></Link>}
@@ -85,9 +83,6 @@ export function SectionContent({section,page,index}:{section:Section;page:SitePa
  const cn=['section-grid',isTeam?'team-grid':'',isDoc?'document-grid':'',isGallery?'gallery-grid':'',isSplit?'split-grid':'',quote?'quote-grid':'',isTeam&&index===1?'featured-person':'',page.slug==='about'&&index===2?'mission-grid':'',page.slug==='about'&&index===11?'topics-grid':''].filter(Boolean).join(' ');
  return <section id={`section-${index}`} className={`content-section content-${page.slug}-${index}`}>{page.slug===homeSlug&&index===0&&<SectionHeading title="Нэвтрүүлгийн тухай" label="БИДНИЙ ТУХАЙ"/>}{page.slug===homeSlug&&index===13&&<SectionHeading title="Нэвтрүүлгийн хөтөлбөр" label="ЭФИРИЙН БҮТЭЦ"/>}{section.heading&&<h2>{section.heading}</h2>}<div className={cn} style={{'--columns':Math.min(section.columns.length,3)} as CSSProperties}>{section.columns.map((col,i)=><article className={`content-card ${col.every(b=>b.kind==='image')?'image-only':''} ${col.every(b=>b.kind==='text'||b.kind==='heading'||b.kind==='bullet')?'text-only':''}`} key={i}><Blocks blocks={col} page={page} document={isDoc}/></article>)}</div></section>;
 }
-function NavigationCards({active}:{active:string}){
- return <section className="explore"><SectionHeading title="Цааш үргэлжлүүлэн танилцах" label="ВЕБСАЙТЫН БУСАД ХЭСЭГ"/><div className="explore-grid">{pages.filter(p=>p.slug!==active).map((p,i)=><Link className="explore-card" key={p.slug} href={route(p.slug)}><div className="explore-photo"><img src={media(cardArt[p.slug])} alt="" loading="lazy"/><span>{numbers[pages.indexOf(p)]}</span></div><div className="explore-text"><h3>{p.title}</h3><p>{captions[p.slug]}</p><span className="arrow" aria-hidden>↗</span></div></Link>)}</div></section>;
-}
 function Hero({page}:{page:SitePage}){
  const home=page.slug===homeSlug;
  if(home)return <section className="home-hero"><div className="shell hero-grid">
@@ -115,7 +110,6 @@ export function Site({page,children}:{page:SitePage;children:ReactNode}){
    <Hero page={page}/>
    <div className="shell main-content">
     {children}
-    <NavigationCards active={page.slug}/>
    </div>
   </main>
   <Footer/>
