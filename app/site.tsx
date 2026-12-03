@@ -1,24 +1,54 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
-import raw from './site-data.json';
 import { SiteNav } from './site-nav';
 
 export type Block = {kind:string;src?:string;alt?:string;width?:number;height?:number;href?:string;text?:string;id?:string;title?:string};
 export type Section = {heading?:string;columns:Block[][]};
 export type SitePage = {slug:string;title:string;eyebrow:string;banner:Block;sections:Section[];sourceFile:string};
 const homeSlug = 'about';
-export const pages = [...(raw.pages as SitePage[])].sort((a,b)=>Number(b.slug===homeSlug)-Number(a.slug===homeSlug));
+// Shared menu labels only. Page content is defined in its own route.
+const pages = [
+  {
+    "slug": "about",
+    "title": "Танилцуулга"
+  },
+  {
+    "slug": "company",
+    "title": "Компанийн тухай"
+  },
+  {
+    "slug": "team",
+    "title": "Хамт олон"
+  },
+  {
+    "slug": "sponsors",
+    "title": "Ивээн тэтгэгч"
+  },
+  {
+    "slug": "fashion-fitness",
+    "title": "Fashion and Fitness"
+  },
+  {
+    "slug": "partnership",
+    "title": "Хамтын ажиллагаа"
+  }
+];
+const logo: Block = {
+  "kind": "image",
+  "src": "95fbc528e8a4e174b6d7973eb450c02c.jpg",
+  "width": 1011,
+  "height": 473
+};
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const media = (name?:string) => `${base}/media/${name || ''}`;
 export const route = (slug:string) => slug === homeSlug ? '/' : `/${slug}/`;
-export const getPage = (slug:string) => pages.find(p=>p.slug===slug);
 const channel='https://www.youtube.com/@%D0%A1%D0%B0%D0%B9%D0%BD%D1%83%D1%83%D0%A3%D0%BB%D0%B0%D0%B0%D0%BD%D0%B1%D0%B0%D0%B0%D1%82%D0%B0%D1%80';
 const cardArt:Record<string,string> = {company:'3586ef71b6d41b3eb981ff3d92356c6e.jpg',about:'ac40ee34738f132eedd7317da25186a5.jpg',team:'90c43547e6795f5cc2c9ed2caf2aa697.jpg',sponsors:'05cb3a92509049fef542a432fbfad70d.jpg','fashion-fitness':'f03236d07304b63b52875ba31dcde6ae.jpg',partnership:'6f4e95367b4bf17f982e25542ae4fcf6.jpg'};
 const captions:Record<string,string> = {company:'UBS телевизийн түүх, үнэт зүйл, зорилго',about:'Нэвтрүүлгийн тухай, зорилго, видео, хөтөлбөрийн бүтэц',team:'Продюсер, найруулагч, хөтлөгчид болон арын алба',sponsors:'Нэвтрүүлгийг дэмжигч байгууллагууд','fashion-fitness':'Нэвтрүүлгийн агуулга, булангууд, хөтөлбөр',partnership:'Хамтын ажиллагааны танилцуулга, материал'};
 const numbers=['01','02','03','04','05','06'];
 const homeSections:Record<number,string>={3:'Нэвтрүүлгийн онцлох агшнууд',5:'Онцлох видео, ярилцлага',7:'Мэдээ, сошиал контент',10:'Зөвлөгөө, мэдээллийн булангууд'};
 function Sunrise({className=''}:{className?:string}){return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 31a13 13 0 0 1 26 0M5 36h38M12 41h24M24 4v7M5 15l6 5M43 15l-6 5M2 29h6M40 29h6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/></svg>}
-function Brand({footer=false}:{footer?:boolean}){return <Link className={`brand ${footer?'footer-brand':''}`} href="/" aria-label="Сайн уу Улаанбаатар — нүүр хуудас"><img src={media(raw.logo.src)} alt="UBS телевиз" width="101" height="47"/><span className="brand-divider"/><span className="brand-name">Сайн уу, Улаанбаатар<span>HELLO ULAANBAATAR</span></span></Link>}
+function Brand({footer=false}:{footer?:boolean}){return <Link className={`brand ${footer?'footer-brand':''}`} href="/" aria-label="Сайн уу Улаанбаатар — нүүр хуудас"><img src={media(logo.src)} alt="UBS телевиз" width="101" height="47"/><span className="brand-divider"/><span className="brand-name">Сайн уу, Улаанбаатар<span>HELLO ULAANBAATAR</span></span></Link>}
 function SectionHeading({title,label,id}:{title:string;label?:string;id?:string}){return <div className="section-title" id={id}><div><span className="section-overline">{label||'HELLO ULAANBAATAR'}</span><h2>{title}</h2></div><span className="section-rule" aria-hidden="true"/></div>}
 export function QuickLinks(){const links=[{n:'01',title:'Танилцуулга',desc:'Нэвтрүүлгийн тухай',href:'#section-0'},{n:'02',title:'Видео, ярилцлага',desc:'Онцлох дугаарууд',href:'#section-5'},{n:'03',title:'Нэвтрүүлгийн булан',desc:'Мэдлэг, зөвлөгөө',href:'#section-10'},{n:'04',title:'Хөтөлбөр',desc:'Бүтэц, төлөвлөгөө',href:'#section-13'}];return <nav className="quick-nav" aria-label="Нүүр хуудасны агуулга">{links.map(l=><a key={l.n} href={l.href}><span className="quick-num">{l.n}</span><span><strong>{l.title}</strong><small>{l.desc}</small></span><span className="quick-arrow" aria-hidden="true">↗</span></a>)}</nav>}
 
