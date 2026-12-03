@@ -26,3 +26,19 @@
 
 /* Keep the larger logo balanced on intermediate screen widths. */
 @media(min-width:431px) and (max-width:960px){.brand-logo{width:88px;height:43px}}
+
+/* Home page — dedicated YouTube channel feature */
+.youtube-channel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,54px);padding:clamp(18px,2.8vw,36px);margin:32px 0 40px;background:linear-gradient(120deg,#102d49 0%,#173e5c 100%);color:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #102d4919;position:relative;scroll-margin-top:12px}
+.youtube-channel-art{min-width:0;overflow:hidden;border-radius:12px;border:1px solid #ffffff26;background:#142f48}
+.youtube-channel-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.youtube-channel-copy{min-width:0;padding:6px 0}
+.youtube-channel-label{display:flex;align-items:center;gap:11px;font-size:10px;font-weight:800;letter-spacing:.10em;color:#b9d7e8;line-height:1.5;margin-bottom:18px}
+.youtube-channel-mark{display:grid;place-items:center;flex-shrink:0;width:38px;height:29px;color:white;background:#ff0033;border-radius:8px}
+.youtube-channel-copy h2{font-size:clamp(23px,2.7vw,36px);font-weight:800;line-height:1.28;letter-spacing:-.025em;color:#fff}
+.youtube-channel-copy p{font-size:15px;line-height:1.75;color:#cfe0ed;margin:13px 0 24px;max-width:490px}
+.youtube-channel-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 17px;background:#fff;color:#102d49;border-radius:8px;font-size:14px;font-weight:800;line-height:1.4;transition:background .2s,color .2s}
+.youtube-channel-button svg{color:#d90026;flex-shrink:0}
+.youtube-channel-button span{margin-left:7px;color:#526a7c}
+.youtube-channel-button:hover{background:#ffe5e9}
+@media(max-width:700px){.youtube-channel{grid-template-columns:1fr;gap:20px;padding:16px;margin:24px 0 32px;border-radius:14px}.youtube-channel-copy{padding:2px 4px 7px}.youtube-channel-label{margin-bottom:12px;font-size:9px;letter-spacing:.07em}.youtube-channel-copy p{font-size:14px;margin:10px 0 19px}}
+@media(max-width:430px){.youtube-channel-button{width:100%;font-size:13px}}
