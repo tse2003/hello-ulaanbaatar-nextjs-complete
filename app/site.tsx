@@ -75,7 +75,7 @@ function Blocks({blocks,page,document=false}:{blocks:Block[];page:SitePage;docum
  return <p key={i}>{b.text}</p>;
  })}</>;
 }
-function SectionContent({section,page,index}:{section:Section;page:SitePage;index:number}){
+export function SectionContent({section,page,index}:{section:Section;page:SitePage;index:number}){
  if(section.heading&&!section.columns.length) return <SectionHeading id={`section-${index}`} title={page.slug===homeSlug?(homeSections[index]||section.heading):section.heading} label={page.slug===homeSlug?({3:'ГЭРЭЛ ЗУРАГ',5:'ВИДЕО САН',7:'СОШИАЛ МЕДИА',10:'ӨДӨР ТУТМЫН МЭДЛЭГ'} as Record<number,string>)[index]:page.eyebrow}/>;
  const isTeam=page.slug==='team';
  const isDoc=page.slug==='sponsors'||page.slug==='partnership'||(page.slug==='fashion-fitness'&&index===8)||(page.slug==='about'&&index>=13);

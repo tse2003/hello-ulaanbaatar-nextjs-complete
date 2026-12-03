@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {Site, type SitePage, PageSections, QuickLinks, route} from './site';
+import {Site, type SitePage, SectionContent, QuickLinks, route, media} from './site';
 
 // Тухайн хуудасны бүх эх контент: текст, зураг, видео, холбоос.
 const page: SitePage = {
@@ -392,18 +392,15 @@ const page: SitePage = {
         [
           {
             "kind": "heading",
-            "text": "Нэвтрүүлгий youtube-хуудсаар зочлох"
+            "text": "Өглөөний нэвтрүүлгээ хүссэн үедээ үзээрэй"
           },
           {
             "kind": "text",
-            "text": "Та доорхи youtube цэсэн дээр дарна уу."
+            "text": "Онцлох ярилцлага, сонирхолтой зочид, мэдээ мэдээлэл болон нэвтрүүлгийн дугааруудыг манай YouTube сувгаас үзээрэй."
           },
           {
-            "kind": "image",
-            "src": "79f92d4a0362196d7e89cb06f2c58e40.jpg",
-            "width": 800,
-            "height": 500,
-            "alt": "YouTube",
+            "kind": "link",
+            "text": "YouTube сувгаар зочлох",
             "href": "https://www.youtube.com/@%D0%A1%D0%B0%D0%B9%D0%BD%D1%83%D1%83%D0%A3%D0%BB%D0%B0%D0%B0%D0%BD%D0%B1%D0%B0%D0%B0%D1%82%D0%B0%D1%80"
           }
         ]
@@ -459,11 +456,46 @@ const page: SitePage = {
   "sourceFile": "page.html"
 };
 
+// YouTube сувгийн тусгай загвар — зөвхөн нүүр хуудсанд.
+function YouTubeChannel(){
+ const section=page.sections[12];
+ const artwork=section.columns[0][0];
+ const heading=section.columns[1].find(block=>block.kind==='heading');
+ const description=section.columns[1].find(block=>block.kind==='text');
+ const link=section.columns[1].find(block=>block.kind==='link');
+ return (
+  <section id="section-12" className="youtube-channel" aria-labelledby="youtube-channel-title">
+   <div className="youtube-channel-art">
+    <img src={media(artwork.src)} width={artwork.width} height={artwork.height}
+     alt="Сайн уу Улаанбаатар нэвтрүүлгийн танилцуулгын зураг" loading="lazy"/>
+   </div>
+   <div className="youtube-channel-copy">
+    <div className="youtube-channel-label">
+     <span className="youtube-channel-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 5.5v13l10-6.5z"/></svg>
+     </span>
+     <span>YOUTUBE · HELLO ULAANBAATAR</span>
+    </div>
+    <h2 id="youtube-channel-title">{heading?.text}</h2>
+    <p>{description?.text}</p>
+    <a className="youtube-channel-button" href={link?.href} target="_blank" rel="noopener noreferrer">
+     <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M9 5.5v13l10-6.5z"/></svg>
+     {link?.text}
+     <span aria-hidden="true">↗</span>
+    </a>
+   </div>
+  </section>
+ );
+}
+
 // Нүүр — нэвтрүүлгийн танилцуулга.
 export default function HomePage(){
  return <Site page={page}>
   <QuickLinks/>
-  <PageSections page={page}/>
+  {page.sections.map((section,index)=>index===12
+   ? <YouTubeChannel key={index}/>
+   : <SectionContent key={index} page={page} section={section} index={index}/>
+  )}
   <section className="next-page" aria-label="Дараагийн хуудас">
    <div>
     <span className="next-eyebrow">ДАРААГИЙН ХУУДАС · 02</span>
