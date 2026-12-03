@@ -407,50 +407,12 @@ const page: SitePage = {
       ]
     },
     {
-      "columns": [
-        [
-          {
-            "kind": "text",
-            "text": "\"Сайн уу Улаанбаатар\""
-          },
-          {
-            "kind": "text",
-            "text": "хөтөлбөрийн бүтэц"
-          },
-          {
-            "kind": "image",
-            "src": "58c3cbc737c49977d25608254b80df0c.jpg",
-            "width": 785,
-            "height": 294,
-            "alt": ""
-          }
-        ]
-      ]
+      "heading": "Нэвтрүүлгийн хөтөлбөрийн бүтэц",
+      "columns": []
     },
     {
-      "columns": [
-        [
-          {
-            "kind": "text",
-            "text": "\"Сайн уу Улаанбаатар\""
-          },
-          {
-            "kind": "text",
-            "text": "хөтөлбөр 7 хоногоор"
-          },
-          {
-            "kind": "text",
-            "text": "/Онцгой булан болон зочин/"
-          },
-          {
-            "kind": "image",
-            "src": "1e5c5631472600f16270b87d68199401.jpg",
-            "width": 827,
-            "height": 425,
-            "alt": ""
-          }
-        ]
-      ]
+      "heading": "Долоо хоногийн хөтөлбөр",
+      "columns": []
     }
   ],
   "sourceFile": "page.html"
@@ -488,14 +450,100 @@ function YouTubeChannel(){
  );
 }
 
+// Хөтөлбөрийн хүснэгтүүд — эх зураг дахь мэдээллийг HTML хүснэгтэд буулгав.
+const programRows = [
+ { name: 'Нээлтийн хөтлөлт', minutes: 10, description: 'Цаг үеийн мэдээлэл болон цаг агаар, сэрэмжлүүлэг, ямар өдөр болох талаар мэдээлэл хүргэнэ' },
+ { name: 'UB News / World news', minutes: 15, description: 'Улаанбаатар хотод болж буй мэдээ мэдээлэл' },
+ { name: 'Дэлхийд өнөөдөр', minutes: 5, description: 'Дэлхийд энэ өдөр болж байсан мэдээлэл' },
+ { name: 'Онцгой булан', minutes: 10, description: 'Тухайн сарын сэдэвтэй холбоотой мэдээлэл' },
+ { name: 'Viral', minutes: 10, description: 'Тухайн сарын сэдэвтэй холбоотой Viral болж буй мэдээлэл' },
+ { name: 'Зочин', minutes: 20, description: 'Тухайн сарын сэдэвтэй холбоотой зочин мөн цаг үеийн холбогдолтой зочин' },
+];
+
+const monthlyTopic = 'Тухайн сарын сэдэвтэй холбоотой мэдээлэл';
+const weeklyRows = [
+ { day: 'Даваа', topics: ['Хууль эрх зүй', 'Банк санхүү', 'Татвар', 'Сонгууль'], description: monthlyTopic, guest: 'Хуульч, санхүүч, татварын байцаагч, төрийн албан хаагч, сонгуулийн мэдээлэл', repeat: false },
+ { day: 'Мягмар', topics: ['Давталт (Бямба)'], description: '', guest: '', repeat: true },
+ { day: 'Лхагва', topics: ['Боловсрол', 'Хувь хүний хөгжил'], description: monthlyTopic, guest: 'Доктор, профессор багш, сурагч, Couch', repeat: false },
+ { day: 'Пүрэв', topics: ['Давталт (Ням)'], description: '', guest: '', repeat: true },
+ { day: 'Баасан', topics: ['World life', 'Entertainment'], description: monthlyTopic, guest: 'Монгол хэлтэй гадаад зочин, урлаг соёл', repeat: false },
+ { day: 'Бямба', topics: ['Эрүүл мэнд', 'Сэтгэл зүй', 'Хоол зүй'], description: monthlyTopic, guest: 'Эмч, сэтгэл зүйч, тогооч, хоол зүйч', repeat: false },
+ { day: 'Ням', topics: ['Гоо сайхан'], description: monthlyTopic, guest: 'Гоо сайхны эмч, гоо сайханч, арьс арчилгаа', repeat: false },
+];
+
+function ProgramSchedule(){
+ return (
+  <section id="section-13" className="schedule-section" aria-labelledby="program-schedule-title">
+   <div className="schedule-heading">
+    <span className="schedule-kicker">HELLO ULAANBAATAR · ЭФИРИЙН БҮТЭЦ</span>
+    <h2 id="program-schedule-title">{page.sections[13].heading}</h2>
+    <p>Нэвтрүүлгийн булангууд, дараалал болон үргэлжлэх хугацаа.</p>
+   </div>
+   <div className="schedule-card">
+    <p className="schedule-scroll-hint">Хүснэгтийг хажуу тийш гүйлгэж үзнэ үү.</p>
+    <div className="schedule-scroll" role="region" aria-label="Эфирийн бүтцийн хүснэгт" tabIndex={0}>
+     <table className="schedule-table program-table" aria-labelledby="program-schedule-title">
+      <thead><tr><th scope="col">Булангийн нэр</th><th scope="col">Хугацаа</th><th scope="col">Агуулга</th></tr></thead>
+      <tbody>
+       {programRows.map((row,index)=>(
+        <tr key={row.name}>
+         <th scope="row"><span className="schedule-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>{row.name}</th>
+         <td><span className="schedule-time">{row.minutes} мин</span></td>
+         <td>{row.description}</td>
+        </tr>
+       ))}
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </section>
+ );
+}
+
+function WeeklySchedule(){
+ return (
+  <section id="section-14" className="schedule-section" aria-labelledby="weekly-schedule-title">
+   <div className="schedule-heading">
+    <span className="schedule-kicker">HELLO ULAANBAATAR · 7 ХОНОГ</span>
+    <h2 id="weekly-schedule-title">{page.sections[14].heading}</h2>
+    <p>Онцгой булан болон зочны хөтөлбөр.</p>
+   </div>
+   <div className="schedule-card">
+    <p className="schedule-scroll-hint">Хүснэгтийг хажуу тийш гүйлгэж үзнэ үү.</p>
+    <div className="schedule-scroll" role="region" aria-label="Долоо хоногийн хөтөлбөрийн хүснэгт" tabIndex={0}>
+     <table className="schedule-table weekly-table" aria-labelledby="weekly-schedule-title">
+      <thead><tr><th scope="col">Гараг</th><th scope="col">Сэдэв</th><th scope="col">Агуулга</th><th scope="col">Зочин</th></tr></thead>
+      <tbody>
+       {weeklyRows.map(row=>(
+        <tr key={row.day} className={row.repeat?'schedule-repeat':undefined}>
+         <th scope="row">{row.day}</th>
+         <td>{row.repeat
+          ? <span className="schedule-repeat-label">{row.topics[0]}</span>
+          : <ul className="schedule-topics">{row.topics.map(topic=><li key={topic}>{topic}</li>)}</ul>
+         }</td>
+         <td>{row.description || '—'}</td>
+         <td>{row.guest || '—'}</td>
+        </tr>
+       ))}
+      </tbody>
+     </table>
+    </div>
+    <div className="schedule-legend"><span aria-hidden="true"/> Давталтын хөтөлбөр</div>
+   </div>
+  </section>
+ );
+}
+
 // Нүүр — нэвтрүүлгийн танилцуулга.
 export default function HomePage(){
  return <Site page={page}>
   <QuickLinks/>
-  {page.sections.map((section,index)=>index===12
-   ? <YouTubeChannel key={index}/>
-   : <SectionContent key={index} page={page} section={section} index={index}/>
-  )}
+  {page.sections.map((section,index)=>{
+   if(index===12)return <YouTubeChannel key={index}/>;
+   if(index===13)return <ProgramSchedule key={index}/>;
+   if(index===14)return <WeeklySchedule key={index}/>;
+   return <SectionContent key={index} page={page} section={section} index={index}/>;
+  })}
   {/* <section className="next-page" aria-label="Дараагийн хуудас">
    <div>
     <span className="next-eyebrow">ДАРААГИЙН ХУУДАС · 02</span>
