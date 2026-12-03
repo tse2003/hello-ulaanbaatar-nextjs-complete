@@ -93,7 +93,7 @@ function Hero({page}:{page:SitePage}){
  if(home)return <section className="home-hero"><div className="shell hero-grid">
  <div className="hero-copy"><div className="hero-edition"><Sunrise/><span>ӨГЛӨӨНИЙ НЭВТРҮҮЛЭГ</span><span className="edition-line"/></div>
  <div className="hero-network">UBS TV <span>•</span> HELLO ULAANBAATAR</div>
- <h1>Сайн уу,<br/><span>Улаанбаатар.</span></h1>
+ <h1>Сайн уу<br/><span>Улаанбаатар</span></h1>
  <p className="hero-lead">Өглөө бүрийг мэдээлэл, мэдлэгээр эхлүүлээрэй.</p>
  <p className="hero-intro">Нийслэлийн мэдээ, сонирхолтой зочид, танин мэдэхүйн булан, өдөр тутмын хэрэгтэй зөвлөгөөг нэг дороос.</p>
  <div className="hero-buttons"><a className="button primary" href="#section-0">Нэвтрүүлэгтэй танилцах <span aria-hidden="true">→</span></a><a className="button ghost" href={channel} target="_blank" rel="noopener noreferrer"><span className="play-icon" aria-hidden="true">▶</span> Видео үзэх</a></div></div>
