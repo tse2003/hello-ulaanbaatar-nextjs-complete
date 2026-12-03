@@ -528,7 +528,7 @@ function WeeklySchedule(){
       </tbody>
      </table>
     </div>
-    <div className="schedule-legend"><span aria-hidden="true"/> Давталтын хөтөлбөр</div>
+    {/* <div className="schedule-legend"><span aria-hidden="true"/> Давталтын хөтөлбөр</div> */}
    </div>
   </section>
  );
