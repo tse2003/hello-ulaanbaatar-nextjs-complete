@@ -2,9 +2,10 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { SiteNav } from './site-nav';
 
-export type Block = {kind:string;src?:string;alt?:string;width?:number;height?:number;href?:string;text?:string;id?:string;title?:string};
-export type Section = {heading?:string;columns:Block[][]};
-export type SitePage = {slug:string;title:string;eyebrow:string;banner:Block;sections:Section[];sourceFile:string};
+import type {Block,Section,SitePage} from '../lib/content-types';
+export type {Block,Section,SitePage} from '../lib/content-types';
+import {media} from '../lib/media';
+export {media} from '../lib/media';
 const homeSlug = 'about';
 // Shared menu labels only. Page content is defined in its own route.
 const pages = [
@@ -39,14 +40,11 @@ const logo: Block = {
   width: 328,
   height: 143,
 };
-const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
-export const media = (name?:string) => `${base}/media/${name || ''}`;
 export const route = (slug:string) => slug === homeSlug ? '/' : `/${slug}/`;
 const channel='https://www.youtube.com/@%D0%A1%D0%B0%D0%B9%D0%BD%D1%83%D1%83%D0%A3%D0%BB%D0%B0%D0%B0%D0%BD%D0%B1%D0%B0%D0%B0%D1%82%D0%B0%D1%80';
 const cardArt:Record<string,string> = {company:'company/3586ef71b6d41b3eb981ff3d92356c6e.jpg',about:'home/ac40ee34738f132eedd7317da25186a5.jpg',team:'banners/90c43547e6795f5cc2c9ed2caf2aa697.jpg',sponsors:'sponsors/05cb3a92509049fef542a432fbfad70d.jpg','fashion-fitness':'banners/f03236d07304b63b52875ba31dcde6ae.jpg',partnership:'banners/6f4e95367b4bf17f982e25542ae4fcf6.jpg'};
 const captions:Record<string,string> = {company:'UBS телевизийн түүх, үнэт зүйл, зорилго',about:'Нэвтрүүлгийн тухай, зорилго, видео, хөтөлбөрийн бүтэц',team:'Продюсер, найруулагч, хөтлөгчид болон арын алба',sponsors:'Нэвтрүүлгийг дэмжигч байгууллагууд','fashion-fitness':'Нэвтрүүлгийн агуулга, булангууд, хөтөлбөр',partnership:'Хамтын ажиллагааны танилцуулга, материал'};
 const numbers=['01','02','03','04','05','06'];
-const homeSections:Record<number,string>={3:'Нэвтрүүлгийн онцлох агшнууд',5:'Онцлох видео, ярилцлага',7:'Мэдээ, сошиал контент',10:'Зөвлөгөө, мэдээллийн булангууд'};
 function Sunrise({className=''}:{className?:string}){return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 31a13 13 0 0 1 26 0M5 36h38M12 41h24M24 4v7M5 15l6 5M43 15l-6 5M2 29h6M40 29h6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/></svg>}
 function Brand({footer=false}:{footer?:boolean}){return <Link className={`brand ${footer?'footer-brand':''}`} href="/" aria-label="Сайн уу Улаанбаатар — нүүр хуудас"><span className="brand-logo"><img src={media(logo.src)} alt="UBS телевиз" width={logo.width} height={logo.height}/></span><span className="brand-divider"/><span className="brand-name">Сайн уу, Улаанбаатар<span>HELLO ULAANBAATAR</span></span></Link>}
 function SectionHeading({title,label,id}:{title:string;label?:string;id?:string}){return <div className="section-title" id={id}><div><span className="section-overline">{label||'HELLO ULAANBAATAR'}</span><h2>{title}</h2></div><span className="section-rule" aria-hidden="true"/></div>}
@@ -76,7 +74,7 @@ function Blocks({blocks,page,document=false}:{blocks:Block[];page:SitePage;docum
  })}</>;
 }
 export function SectionContent({section,page,index}:{section:Section;page:SitePage;index:number}){
- if(section.heading&&!section.columns.length) return <SectionHeading id={`section-${index}`} title={page.slug===homeSlug?(homeSections[index]||section.heading):section.heading} label={page.slug===homeSlug?({3:'ГЭРЭЛ ЗУРАГ',5:'ВИДЕО САН',7:'СОШИАЛ МЕДИА',10:'ӨДӨР ТУТМЫН МЭДЛЭГ'} as Record<number,string>)[index]:page.eyebrow}/>;
+ if(section.heading&&!section.columns.length) return <SectionHeading id={`section-${index}`} title={section.heading} label={page.slug===homeSlug?({3:'ГЭРЭЛ ЗУРАГ',5:'ВИДЕО САН',7:'СОШИАЛ МЕДИА',10:'ӨДӨР ТУТМЫН МЭДЛЭГ'} as Record<number,string>)[index]:page.eyebrow}/>;
  const isTeam=page.slug==='team';
  const isDoc=page.slug==='sponsors'||page.slug==='partnership'||(page.slug==='fashion-fitness'&&index===8)||(page.slug==='about'&&index>=13);
  const isGallery=section.columns.every(c=>c.every(b=>b.kind==='image'));
@@ -93,13 +91,13 @@ function Hero({page}:{page:SitePage}){
  if(home)return <section className="home-hero"><div className="shell hero-grid">
  <div className="hero-copy"><div className="hero-edition"><Sunrise/><span>ӨГЛӨӨНИЙ НЭВТРҮҮЛЭГ</span><span className="edition-line"/></div>
  <div className="hero-network">UBS TV <span>•</span> HELLO ULAANBAATAR</div>
- <h1>Сайн уу<br/><span>Улаанбаатар</span></h1>
- <p className="hero-lead">Өглөө бүрийг мэдээлэл, мэдлэгээр эхлүүлээрэй.</p>
- <p className="hero-intro">Нийслэлийн мэдээ, сонирхолтой зочид, танин мэдэхүйн булан, өдөр тутмын хэрэгтэй зөвлөгөөг нэг дороос.</p>
+ <h1>{page.hero?.heading}<br/><span>{page.hero?.accent}</span></h1>
+ <p className="hero-lead">{page.hero?.lead}</p>
+ <p className="hero-intro">{page.hero?.intro}</p>
  <div className="hero-buttons"><a className="button primary" href="#section-0">Нэвтрүүлэгтэй танилцах <span aria-hidden="true">→</span></a><a className="button ghost" href={channel} target="_blank" rel="noopener noreferrer"><span className="play-icon" aria-hidden="true">▶</span> Видео үзэх</a></div></div>
- <figure className="hero-visual"><div className="broadcast-frame"><div className="broadcast-top"><span><i/> HELLO ULAANBAATAR</span><span>UBS TV</span></div><img className="hero-image" src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt="Сайн уу Улаанбаатар нэвтрүүлгийн албан ёсны баннер" fetchPriority="high"/><figcaption className="broadcast-bottom"><span className="broadcast-sun"><Sunrise/></span><div><strong>Таны өглөөний хөтөлбөр</strong><small>МЭДЭЭЛЭЛ · ТАНИН МЭДЭХҮЙ · ЯРИЛЦЛАГА</small></div></figcaption></div></figure>
+ <figure className="hero-visual"><div className="broadcast-frame"><div className="broadcast-top"><span><i/> HELLO ULAANBAATAR</span><span>UBS TV</span></div><img className="hero-image" src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt={page.banner.alt||"Сайн уу Улаанбаатар нэвтрүүлгийн албан ёсны баннер"} fetchPriority="high"/><figcaption className="broadcast-bottom"><span className="broadcast-sun"><Sunrise/></span><div><strong>Таны өглөөний хөтөлбөр</strong><small>МЭДЭЭЛЭЛ · ТАНИН МЭДЭХҮЙ · ЯРИЛЦЛАГА</small></div></figcaption></div></figure>
  </div><div className="shell hero-bottom"><div><strong>2021</strong><span>Нэвтрүүлгийн эхлэл</span></div><div><strong>Өглөө бүр</strong><span>Мэдээ, мэдээлэл</span></div><div><strong>UBS TV</strong><span>Телевизийн хөтөлбөр</span></div></div></section>;
- return <section className="sub-hero"><div className="shell sub-grid"><div><Link className="breadcrumb" href="/">Нүүр <span> / </span></Link><span className="breadcrumb">{page.title}</span><div className="hero-edition"><Sunrise/><span>HELLO ULAANBAATAR</span><span className="edition-line"/></div><h1>{page.title}</h1><p>{captions[page.slug]}</p></div><div className="sub-art"><img src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt={`${page.title} — эх сайтын баннер`} fetchPriority="high"/></div></div></section>;
+ return <section className="sub-hero"><div className="shell sub-grid"><div><Link className="breadcrumb" href="/">Нүүр <span> / </span></Link><span className="breadcrumb">{page.title}</span><div className="hero-edition"><Sunrise/><span>HELLO ULAANBAATAR</span><span className="edition-line"/></div><h1>{page.title}</h1><p>{captions[page.slug]}</p></div><div className="sub-art"><img src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt={page.banner.alt||`${page.title} — эх сайтын баннер`} fetchPriority="high"/></div></div></section>;
 }
 function Footer(){return <footer className="footer"><div className="shell footer-grid"><div><Brand footer/><p>UBS телевизийн өглөөний хөтөлбөрийн албан ёсны вебсайт.</p><a className="footer-channel" href={channel} target="_blank" rel="noopener noreferrer">▶ YouTube сувгаар зочлох ↗</a></div><div><h3>Цэс</h3>{pages.map(p=><Link key={p.slug} href={route(p.slug)}>{p.title}</Link>)}</div><div><h3>Холбоо барих</h3><p>UBS телевизийн байр, Баянгол дүүрэг, 11-р хороо, Хасбаатарын гудамж 47.</p><a href="tel:+97611368108">(976) 11-368108</a><a href="tel:+97611300435">(976) 11-300435</a><a href={channel} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div><div className="shell footer-bottom"><span>© UBS TV · HELLO ULAANBAATAR</span><a href="https://sites.google.com/view/helloulaanbaatar/" target="_blank" rel="noopener noreferrer">Эх сайт ↗</a></div></footer>}
 // Shared section renderer; each route controls its own content composition.

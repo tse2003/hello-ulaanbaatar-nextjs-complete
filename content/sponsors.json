@@ -1,0 +1,60 @@
+{
+  "slug": "sponsors",
+  "title": "Ивээн тэтгэгч",
+  "eyebrow": "Хамтран ажиллагчид",
+  "banner": {
+    "kind": "image",
+    "src": "banners/90c43547e6795f5cc2c9ed2caf2aa697.jpg",
+    "width": 1920,
+    "height": 1080
+  },
+  "sections": [],
+  "sourceFile": "_.html",
+  "sponsors": [
+    {
+      "name": "Гэгээнтэн корпораци",
+      "src": "sponsors/304025566_430215665874594_4719658661208738507_n.jpg",
+      "featured": true
+    },
+    {
+      "name": "Гэгээн өргөө хотхон",
+      "src": "sponsors/477029569_593111343566082_6850332361150009249_n.jpg",
+      "featured": true
+    },
+    {
+      "name": "Набажим ХХК",
+      "src": "sponsors/Picture1.png",
+      "featured": false
+    },
+    {
+      "name": "Gobidara",
+      "src": "sponsors/Picture2.png",
+      "featured": false
+    },
+    {
+      "name": "Эзэн амар",
+      "src": "sponsors/Picture4.png",
+      "featured": false
+    },
+    {
+      "name": "Баянгол дүүргийн Иргэдийн Төлөөлөгчдийн Хурал",
+      "src": "sponsors/904615239_1485531657052602_2935833894494711122_n.jpg",
+      "featured": false
+    },
+    {
+      "name": "Mind Tech",
+      "src": "sponsors/431873084_122131481804155760_1925758288651999938_n.jpg",
+      "featured": false
+    },
+    {
+      "name": "Хаан хөшиг",
+      "src": "sponsors/Picture5.png",
+      "featured": false
+    },
+    {
+      "name": "Үр ундарх",
+      "src": "sponsors/6b0962af-2fff-4a80-a061-21143eb208c8.png",
+      "featured": false
+    }
+  ]
+}
