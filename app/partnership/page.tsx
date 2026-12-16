@@ -10,7 +10,7 @@ const page: SitePage = {
   "eyebrow": "Хамтран ажиллах",
   "banner": {
     "kind": "image",
-    "src": "90c43547e6795f5cc2c9ed2caf2aa697.jpg",
+    "src": "banners/90c43547e6795f5cc2c9ed2caf2aa697.jpg",
     "width": 1920,
     "height": 1080
   },
@@ -24,7 +24,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "70dfc4d796fd7471c9076dea1bbd7663.jpg",
+            "src": "partnership/70dfc4d796fd7471c9076dea1bbd7663.jpg",
             "width": 794,
             "height": 1123,
             "alt": ""
@@ -33,7 +33,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "ae3ebc3eb7e4c344656fb5022758238e.jpg",
+            "src": "partnership/ae3ebc3eb7e4c344656fb5022758238e.jpg",
             "width": 1448,
             "height": 2048,
             "alt": ""

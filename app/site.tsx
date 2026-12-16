@@ -35,7 +35,7 @@ const pages = [
 ];
 const logo: Block = {
   kind: 'image',
-  src: '0bd64bf3b2eeab610a467af8de5dc8fb.jpg',
+  src: 'logos/0bd64bf3b2eeab610a467af8de5dc8fb.jpg',
   width: 328,
   height: 143,
 };
@@ -43,7 +43,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const media = (name?:string) => `${base}/media/${name || ''}`;
 export const route = (slug:string) => slug === homeSlug ? '/' : `/${slug}/`;
 const channel='https://www.youtube.com/@%D0%A1%D0%B0%D0%B9%D0%BD%D1%83%D1%83%D0%A3%D0%BB%D0%B0%D0%B0%D0%BD%D0%B1%D0%B0%D0%B0%D1%82%D0%B0%D1%80';
-const cardArt:Record<string,string> = {company:'3586ef71b6d41b3eb981ff3d92356c6e.jpg',about:'ac40ee34738f132eedd7317da25186a5.jpg',team:'90c43547e6795f5cc2c9ed2caf2aa697.jpg',sponsors:'05cb3a92509049fef542a432fbfad70d.jpg','fashion-fitness':'f03236d07304b63b52875ba31dcde6ae.jpg',partnership:'6f4e95367b4bf17f982e25542ae4fcf6.jpg'};
+const cardArt:Record<string,string> = {company:'company/3586ef71b6d41b3eb981ff3d92356c6e.jpg',about:'home/ac40ee34738f132eedd7317da25186a5.jpg',team:'banners/90c43547e6795f5cc2c9ed2caf2aa697.jpg',sponsors:'sponsors/05cb3a92509049fef542a432fbfad70d.jpg','fashion-fitness':'banners/f03236d07304b63b52875ba31dcde6ae.jpg',partnership:'banners/6f4e95367b4bf17f982e25542ae4fcf6.jpg'};
 const captions:Record<string,string> = {company:'UBS телевизийн түүх, үнэт зүйл, зорилго',about:'Нэвтрүүлгийн тухай, зорилго, видео, хөтөлбөрийн бүтэц',team:'Продюсер, найруулагч, хөтлөгчид болон арын алба',sponsors:'Нэвтрүүлгийг дэмжигч байгууллагууд','fashion-fitness':'Нэвтрүүлгийн агуулга, булангууд, хөтөлбөр',partnership:'Хамтын ажиллагааны танилцуулга, материал'};
 const numbers=['01','02','03','04','05','06'];
 const homeSections:Record<number,string>={3:'Нэвтрүүлгийн онцлох агшнууд',5:'Онцлох видео, ярилцлага',7:'Мэдээ, сошиал контент',10:'Зөвлөгөө, мэдээллийн булангууд'};

@@ -10,7 +10,7 @@ const page: SitePage = {
   "eyebrow": "Бидний баг",
   "banner": {
     "kind": "image",
-    "src": "90c43547e6795f5cc2c9ed2caf2aa697.jpg",
+    "src": "banners/90c43547e6795f5cc2c9ed2caf2aa697.jpg",
     "width": 1920,
     "height": 1080
   },
@@ -24,7 +24,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "feeff1f8290052e522047dcc91c8f22c.jpg",
+            "src": "team/feeff1f8290052e522047dcc91c8f22c.jpg",
             "width": 960,
             "height": 957,
             "alt": ""
@@ -53,7 +53,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "be66fa6998cbc52dc6a22d614693ba53.jpg",
+            "src": "team/be66fa6998cbc52dc6a22d614693ba53.jpg",
             "width": 804,
             "height": 804,
             "alt": ""
@@ -74,7 +74,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "84e54ba599c12839f60124ccd2d8b295.jpg",
+            "src": "team/84e54ba599c12839f60124ccd2d8b295.jpg",
             "width": 946,
             "height": 1524,
             "alt": ""
@@ -91,7 +91,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "cf4c66d0be4d638fd486d1428bd39829.jpg",
+            "src": "team/cf4c66d0be4d638fd486d1428bd39829.jpg",
             "width": 960,
             "height": 960,
             "alt": ""
@@ -116,7 +116,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "c2d45fbb598ed1a25268d686a98d1d39.jpg",
+            "src": "team/c2d45fbb598ed1a25268d686a98d1d39.jpg",
             "width": 582,
             "height": 582,
             "alt": ""
@@ -141,7 +141,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "16ed259ada4fde4fec157931d3f225d7.jpg",
+            "src": "team/16ed259ada4fde4fec157931d3f225d7.jpg",
             "width": 582,
             "height": 582,
             "alt": ""
@@ -166,7 +166,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "6d9c64b83e9fc72b74c9ee14099c9104.jpg",
+            "src": "team/6d9c64b83e9fc72b74c9ee14099c9104.jpg",
             "width": 582,
             "height": 582,
             "alt": ""
@@ -191,7 +191,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "631564bb69ce32f81a8ecfab58cd6fa5.jpg",
+            "src": "team/631564bb69ce32f81a8ecfab58cd6fa5.jpg",
             "width": 583,
             "height": 582,
             "alt": ""
@@ -212,7 +212,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "49d0d3940916d4b0ab688eb74b04545a.jpg",
+            "src": "team/49d0d3940916d4b0ab688eb74b04545a.jpg",
             "width": 583,
             "height": 582,
             "alt": ""
@@ -233,7 +233,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "61d31512f1e711e4b027bdef0fc57613.jpg",
+            "src": "team/61d31512f1e711e4b027bdef0fc57613.jpg",
             "width": 582,
             "height": 583,
             "alt": ""
@@ -258,7 +258,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "36691d4056eff9f8d146fe928bc00a6c.jpg",
+            "src": "team/36691d4056eff9f8d146fe928bc00a6c.jpg",
             "width": 583,
             "height": 582,
             "alt": ""
