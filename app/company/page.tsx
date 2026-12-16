@@ -10,7 +10,7 @@ const page: SitePage = {
   "eyebrow": "UBS телевиз",
   "banner": {
     "kind": "image",
-    "src": "6f4e95367b4bf17f982e25542ae4fcf6.jpg",
+    "src": "banners/6f4e95367b4bf17f982e25542ae4fcf6.jpg",
     "width": 2048,
     "height": 758
   },
@@ -24,7 +24,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "3586ef71b6d41b3eb981ff3d92356c6e.jpg",
+            "src": "company/3586ef71b6d41b3eb981ff3d92356c6e.jpg",
             "width": 1001,
             "height": 477,
             "alt": ""
@@ -47,7 +47,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "0bd64bf3b2eeab610a467af8de5dc8fb.jpg",
+            "src": "logos/0bd64bf3b2eeab610a467af8de5dc8fb.jpg",
             "width": 328,
             "height": 143,
             "alt": ""

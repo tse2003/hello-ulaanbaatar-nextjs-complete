@@ -8,7 +8,7 @@ const page: SitePage = {
   "eyebrow": "Сайн уу Улаанбаатар",
   "banner": {
     "kind": "image",
-    "src": "2kh.jpg",
+    "src": "banners/2kh.jpg",
     "width": 1920,
     "height": 1080
   },
@@ -18,7 +18,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "ac40ee34738f132eedd7317da25186a5.jpg",
+            "src": "home/ac40ee34738f132eedd7317da25186a5.jpg",
             "width": 1379,
             "height": 510,
             "alt": ""
@@ -59,7 +59,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "f1ef67499c23945c6904408ff24f35ec.jpg",
+            "src": "home/f1ef67499c23945c6904408ff24f35ec.jpg",
             "width": 642,
             "height": 428,
             "alt": ""
@@ -76,7 +76,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "a8ed8bb904beefdf90ee33352dbe5564.jpg",
+            "src": "home/a8ed8bb904beefdf90ee33352dbe5564.jpg",
             "width": 736,
             "height": 552,
             "alt": ""
@@ -93,7 +93,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "c9193a5dcdb21e218a1c0e8c3a4f0eea.jpg",
+            "src": "home/c9193a5dcdb21e218a1c0e8c3a4f0eea.jpg",
             "width": 626,
             "height": 626,
             "alt": ""
@@ -138,7 +138,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "aa31c6a0c469205cd97607bc42dc546a.jpg",
+            "src": "home/aa31c6a0c469205cd97607bc42dc546a.jpg",
             "width": 998,
             "height": 562,
             "alt": ""
@@ -147,7 +147,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "cd50da2c9a4cb91cbbd4fed4b4ea12eb.jpg",
+            "src": "home/cd50da2c9a4cb91cbbd4fed4b4ea12eb.jpg",
             "width": 998,
             "height": 562,
             "alt": ""
@@ -156,7 +156,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "4c8c1c806a708f5b8170f877a4d24a9a.jpg",
+            "src": "home/4c8c1c806a708f5b8170f877a4d24a9a.jpg",
             "width": 998,
             "height": 562,
             "alt": ""
@@ -165,7 +165,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "8de07bbcb33aabf19034b1a805841bd2.jpg",
+            "src": "home/8de07bbcb33aabf19034b1a805841bd2.jpg",
             "width": 998,
             "height": 562,
             "alt": ""
@@ -174,7 +174,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "af7222c699c1f8249a4d80818a55c0ea.jpg",
+            "src": "home/af7222c699c1f8249a4d80818a55c0ea.jpg",
             "width": 998,
             "height": 562,
             "alt": ""
@@ -183,7 +183,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "c64fda8e9b550c2ccb4e8d2511f9bf1e.jpg",
+            "src": "home/c64fda8e9b550c2ccb4e8d2511f9bf1e.jpg",
             "width": 998,
             "height": 562,
             "alt": ""
@@ -241,7 +241,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "75e72d9ae8ea64e98dea1b06130e2ef1.jpg",
+            "src": "home/75e72d9ae8ea64e98dea1b06130e2ef1.jpg",
             "width": 1598,
             "height": 888,
             "alt": ""
@@ -264,7 +264,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "93b580746f193233114e895deff7e9e0.jpg",
+            "src": "home/93b580746f193233114e895deff7e9e0.jpg",
             "width": 1261,
             "height": 707,
             "alt": ""
@@ -278,7 +278,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "52c6362ba83609690d0cb6d6bca9a895.jpg",
+            "src": "home/52c6362ba83609690d0cb6d6bca9a895.jpg",
             "width": 1254,
             "height": 697,
             "alt": ""
@@ -292,7 +292,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "a6ea0a3d185f9774a24a28ce6e741305.jpg",
+            "src": "home/a6ea0a3d185f9774a24a28ce6e741305.jpg",
             "width": 1252,
             "height": 694,
             "alt": ""
@@ -314,7 +314,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "520df82eedaa2373aed58016a5dffb81.jpg",
+            "src": "home/520df82eedaa2373aed58016a5dffb81.jpg",
             "width": 1919,
             "height": 1079,
             "alt": ""
@@ -327,7 +327,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "dc684789cb8691dc6d714f4249a098f9.jpg",
+            "src": "home/dc684789cb8691dc6d714f4249a098f9.jpg",
             "width": 1919,
             "height": 1079,
             "alt": ""
@@ -340,7 +340,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "fc5db7130b2cc024287bfd0c0d3b1952.jpg",
+            "src": "home/fc5db7130b2cc024287bfd0c0d3b1952.jpg",
             "width": 1571,
             "height": 891,
             "alt": ""
@@ -353,7 +353,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "6873f007ac7991de15ca36d66076fb0a.jpg",
+            "src": "home/6873f007ac7991de15ca36d66076fb0a.jpg",
             "width": 1919,
             "height": 1079,
             "alt": ""
@@ -366,7 +366,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "639d3fadb55581a7537c2eec1429cc9f.jpg",
+            "src": "home/639d3fadb55581a7537c2eec1429cc9f.jpg",
             "width": 1919,
             "height": 1077,
             "alt": ""
@@ -383,7 +383,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "d0135718e07ff296fb0adfdc87eb7ee5.jpg",
+            "src": "home/d0135718e07ff296fb0adfdc87eb7ee5.jpg",
             "width": 1919,
             "height": 1079,
             "alt": ""

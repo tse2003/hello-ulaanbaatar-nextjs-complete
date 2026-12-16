@@ -10,7 +10,7 @@ const page: SitePage = {
   "eyebrow": "Хамтран ажиллагчид",
   "banner": {
     "kind": "image",
-    "src": "90c43547e6795f5cc2c9ed2caf2aa697.jpg",
+    "src": "banners/90c43547e6795f5cc2c9ed2caf2aa697.jpg",
     "width": 1920,
     "height": 1080
   },
@@ -19,7 +19,7 @@ const page: SitePage = {
 };
 
 // Ивээн тэтгэгч тус бүрийн зураг болон нэрийг эндээс шууд солино.
-// Зургийг public/media/ хавтаст хийж, media('зургийн-нэр.png') гэж бичнэ.
+// Зургийг public/media/sponsors/ хавтаст хийж, media('sponsors/зургийн-нэр.png') гэж бичнэ.
 export default function SponsorsPage(){
  return <Site page={page}>
   <section className="sponsors-section" aria-labelledby="general-sponsors-title">
@@ -31,7 +31,7 @@ export default function SponsorsPage(){
     {/* Ерөнхий ивээн тэтгэгч 1 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card sponsor-card-featured">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Гэгээнтэн корпораци</h3>
     </div>
@@ -39,7 +39,7 @@ export default function SponsorsPage(){
     {/* Ерөнхий ивээн тэтгэгч 2 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card sponsor-card-featured">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Гэгээн өргөө хотхон</h3>
     </div>
@@ -55,7 +55,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 1 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Набажим ХХК</h3>
     </div>
@@ -63,7 +63,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 2 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Gobidara</h3>
     </div>
@@ -71,7 +71,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 3 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Эээн амар</h3>
     </div>
@@ -79,7 +79,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 4 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Баянгол дүүргийн Иргэдийн Төлөөлөгчдийн Хурал</h3>
     </div>
@@ -87,7 +87,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 5 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Mind Tech</h3>
     </div>
@@ -95,7 +95,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 6 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Хаан хониг</h3>
     </div>
@@ -103,7 +103,7 @@ export default function SponsorsPage(){
     {/* Ивээн тэтгэгч 7 — src болон h3 доторх нэрийг солино. */}
     <div className="sponsor-card">
      <div className="sponsor-logo">
-      <img src={media('sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
+      <img src={media('sponsors/sponsor-placeholder.svg')} alt="" width={320} height={180} loading="lazy"/>
      </div>
      <h3>Үр ундарх</h3>
     </div>

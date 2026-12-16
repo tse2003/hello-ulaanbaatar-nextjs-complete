@@ -10,7 +10,7 @@ const page: SitePage = {
   "eyebrow": "Fashion & Fitness",
   "banner": {
     "kind": "image",
-    "src": "f03236d07304b63b52875ba31dcde6ae.jpg",
+    "src": "banners/f03236d07304b63b52875ba31dcde6ae.jpg",
     "width": 1413,
     "height": 795
   },
@@ -20,7 +20,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "d82ddf069484ddac5efb4eb17eb2861f.jpg",
+            "src": "fashion-fitness/d82ddf069484ddac5efb4eb17eb2861f.jpg",
             "width": 1413,
             "height": 795,
             "alt": ""
@@ -117,7 +117,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "375d3c054df90f55120d8600991f5a3e.jpg",
+            "src": "fashion-fitness/375d3c054df90f55120d8600991f5a3e.jpg",
             "width": 1413,
             "height": 795,
             "alt": ""
@@ -140,7 +140,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "5f84976df0db8aab093929800962d3ff.jpg",
+            "src": "fashion-fitness/5f84976df0db8aab093929800962d3ff.jpg",
             "width": 1413,
             "height": 795,
             "alt": ""
@@ -157,7 +157,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "42bd57c08de696e43fe91ae1dbf78188.jpg",
+            "src": "fashion-fitness/42bd57c08de696e43fe91ae1dbf78188.jpg",
             "width": 1413,
             "height": 795,
             "alt": ""
@@ -166,7 +166,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "3026af51535b56371bdf6355b44fbf52.jpg",
+            "src": "fashion-fitness/3026af51535b56371bdf6355b44fbf52.jpg",
             "width": 1413,
             "height": 795,
             "alt": ""
@@ -201,7 +201,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "99df4ca20ff02136e60f43fba7cabdb1.jpg",
+            "src": "fashion-fitness/99df4ca20ff02136e60f43fba7cabdb1.jpg",
             "width": 1413,
             "height": 795,
             "alt": ""
@@ -214,7 +214,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "70246f4fffc733382790d2e3f0bea128.jpg",
+            "src": "fashion-fitness/70246f4fffc733382790d2e3f0bea128.jpg",
             "width": 904,
             "height": 1279,
             "alt": ""
@@ -223,7 +223,7 @@ const page: SitePage = {
         [
           {
             "kind": "image",
-            "src": "725fbdfe4922d808f4bd1ab0a8cbf854.jpg",
+            "src": "fashion-fitness/725fbdfe4922d808f4bd1ab0a8cbf854.jpg",
             "width": 904,
             "height": 1279,
             "alt": ""
