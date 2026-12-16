@@ -1,85 +1,138 @@
-# Сайн уу Улаанбаатар — Next.js
+# Сайн уу Улаанбаатар — Next.js + MongoDB
 
-Google Sites-ийн 2026-12-01-ний Takeout архивын **PUBLISHED** хувилбарыг ашигласан шинэчлэл. Ноорог болон нийтэлсэн хувилбарын харагдах бичвэр, зургийн лавлагаа адил байсан тул нооргийг тусад нь нийтлээгүй.
+UBS TV-ийн «Сайн уу Улаанбаатар» сайтын локал, database-тэй хувилбар.
+Нийтийн хуудаснуудын анхны загвар, зураг, хөтөлбөрийн хүснэгт болон 9 ивээн тэтгэгчийг хадгалсан.
 
-## Ажиллуулах
+## 1. Локал MongoDB суулгах
 
-Node.js 20.9+ (22 санал болгож байна).
+Компьютерт **Node.js 22+**, Git, MongoDB Community Server суулгана.
+MongoDB Community Server-ийг localhost дээр ажиллуулна. MongoDB Compass-аар
+`mongodb://127.0.0.1:27017` хаягт холбогдон өгөгдлийг үзэж болно.
+
+- MongoDB Community Server: https://www.mongodb.com/try/download/community
+- Windows суулгалтын заавар: https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/
+
+Админ нэвтрэх нууц үгийг MongoDB серверийн сүлжээний хамгаалалттай андуурч болохгүй.
+Локал MongoDB-г интернэтэд шууд нээхгүй, зөвхөн өөрийн компьютерт ажиллуулна.
+
+## 2. Код татах, dependency суулгах
 
 ```bash
+git clone -b feature/local-mongodb-admin https://github.com/tse2003/hello-ulaanbaatar-nextjs-complete.git
+cd hello-ulaanbaatar-nextjs-complete
 npm install
+```
+
+Хэрэв repository-г өмнө нь татсан бол `git fetch origin` дараа нь
+`git switch feature/local-mongodb-admin` (эсвэл
+`git switch --track origin/feature/local-mongodb-admin`) ашиглана.
+
+## 3. Environment тохируулах
+
+Windows PowerShell дээр:
+
+```powershell
+Copy-Item .env.example .env.local
+npm run admin:hash
+```
+
+macOS/Linux дээр:
+
+```bash
+cp .env.example .env.local
+npm run admin:hash
+```
+
+Нууц үг 12 ба түүнээс олон тэмдэгттэй байх ёстой. Команд нууц үгийн
+scrypt hash-ийг хэвлэнэ. Гарсан `ADMIN_PASSWORD_HASH=...` мөрийг
+`.env.local` файлд хуулна. Бодит нууц үгийг GitHub болон кодод оруулахгүй.
+
+```dotenv
+MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_DB=hello_ulaanbaatar
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD_HASH=<npm run admin:hash командаас үүссэн утга>
+ADMIN_COOKIE_SECURE=false
+```
+
+Админы нэрийг өөрчлөх бол `ADMIN_USERNAME` утгыг солино.
+`.env.local` нь Git-д орохгүй. Хэш эсвэл MongoDB холбоосыг олон нийтэд нийтлэхгүй.
+HTTPS-д байршуулбал `ADMIN_COOKIE_SECURE=true` болон `ADMIN_ORIGIN=https://өөрийн-домэйн` тохируулж, MongoDB-д authentication
+болон нөөцлөлт хийх шаардлагатай. Одоогийн хувилбар локал хэрэглээнд зориулагдсан.
+
+## 4. Ажиллуулах
+
+```bash
 npm run dev
 ```
 
-`http://localhost:3000` нээнэ. `npm run build` нь `out/` статик сайтыг үүсгэнэ. `npm run start` биш, статик хост эсвэл `npx serve out` ашиглан build-ийг үзнэ.
+- Сайт: http://localhost:3000
+- Админ: http://localhost:3000/admin/
+- Нэвтрэх нэр: өөрийн тохируулсан `ADMIN_USERNAME`
+- Нууц үг: hash үүсгэхдээ оруулсан нууц үг
 
-## Хуудас
+Админ хэсэгт анх нэвтрэхэд бүх зургаан хуудасны анхны контент MongoDB-д
+автоматаар үүснэ. Seed нь өмнө хадгалсан контентыг дарж бичихгүй.
 
-- `/` — Нэвтрүүлгийн танилцуулга, зорилго, алсын хараа, контент, YouTube, Facebook, булангууд, хөтөлбөрийн бүтэц ба долоо хоногийн зураг
-- `/company/` — Компанийн тухай
-- `/about/` — Нүүр хуудасны хуучин холбоос (хэвээр ажиллана)
-- `/team/` — Rear office, The team
-- `/sponsors/` — Ивээн тэтгэгчийн эх зураг
-- `/fashion-fitness/` — Fashion and Fitness-ийн агуулга, хөтөлбөр, зураг, хавсралтууд
-- `/partnership/` — Хамтын ажиллагааны эх зураг, материал
+## 5. Админ хэсэг
 
-## Хуудасны файлын бүтэц
+- Нүүр, компанийн тухай, хамт олон, ивээн тэтгэгч, Fashion & Fitness, хамтын ажиллагаа гэсэн 6 хуудасны баннер, нэр, текст, зураг, блок, видео болон холбоос.
+- Багийн гишүүний карт нэмэх, зураг, нэр, албан тушаал засах, устгах.
+- Ивээн тэтгэгч нэмэх, засах, устгах, ерөнхий эсвэл энгийн ангилал сонгох.
+- Нүүр хуудасны эфирийн болон долоо хоногийн хөтөлбөрийн хүснэгт, компанийн тоо баримт засах.
+- Зураг сонгох эсвэл JPG, PNG, WebP (4 MB хүртэл) хуулах. Upload хийсэн зураг MongoDB-д хадгалагдана.
+- Өөрчлөлт хийсний дараа **Хадгалах** товч дарна. Хуудасны шинэчлэл сайт руу дахин ороход харагдана.
+- Нүүр хуудасны эхний 15 хэсгийн дарааллыг тогтмол хадгалсан (тусгай загвар болон quick link-үүдтэй холбогддог). Эдгээрийн агуулгыг засах боломжтой; нэмэлт хэсгийг нэмэх болон устгах боломжтой.
+- Нийтлэг navbar, footer, дизайн, програмын layout кодод хэвээр. Upload хийсэн зургийг контентоос салгаж болно, харин файлыг MongoDB-с бүрмөсөн устгах тусдаа функц ороогүй.
 
-Next.js App Router-ийн тогтмол замуудыг ашиглана. Хуудас бүр тусдаа `page.tsx` файлтай бөгөөд нийтлэг дизайн, контент дүрслэх компонентуудыг дахин ашиглана.
+## 6. MongoDB collections
+
+| Collection | Зориулалт |
+|---|---|
+| site_pages | 6 хуудасны контент, sponsors, багийн карт, хүснэгт |
+| media_assets | Админаар оруулсан зургийн бинар өгөгдөл |
+| admin_sessions | Хэшэлсэн admin session token, хугацаа (TTL) |
+| admin_login_attempts | Нэвтрэх оролдлогын хязгаарлалт |
+
+Админ нууц үгийн хэш нь серверийн environment-д хадгалагдана. Browser-д дамжихгүй.
+Session нь 8 цагийн хугацаатай, HttpOnly, SameSite=Strict cookie ашиглана.
+Нэвтрэх оролдлогыг 10 минутын цонхонд 8 хүртэл хязгаарласан. Admin API бүр серверийн
+session болон нэг origin-оос ирсэн хүсэлтийг шалгана.
+Өөрчлөлт хадгалсан хувилбарын дугаар нь зэрэгцээ засварын мэдээллийг дарж бичихээс хамгаална.
+
+## 7. Файлын бүтэц
 
 ```text
 app/
-├── page.tsx
-├── about/page.tsx
-├── company/page.tsx
-├── team/page.tsx
-├── sponsors/page.tsx
-├── fashion-fitness/page.tsx
-├── partnership/page.tsx
-├── layout.tsx
-├── site.tsx
-├── site-nav.tsx
-└── globals.css
+  admin/                   # Нэвтрэх дэлгэц ба админ удирдлага
+  api/admin/               # Session, контент, зураг хуулах хамгаалагдсан API
+  api/media/[id]/          # MongoDB-д хадгалсан зургийг унших
+  page.tsx, */page.tsx     # Нийтийн 6 хуудас, DB-аас уншина
+  site.tsx                # Нийтлэг сайт layout
+content/                  # Анхны seed JSON, зургийн замын жагсаалт
+lib/                      # MongoDB, authentication, өгөгдөл шалгалт
+public/media/             # Ангилсан анхны зургууд, өөрчлөгдөөгүй
+scripts/hash-password.mjs # Нууц үгийн хэш үүсгэх
 ```
 
-Хуудасны зохион байгуулалт болон текст, зураг, видео, холбоосыг тухайн `page.tsx` файлын `page: SitePage` өгөгдөлд засна. Нийтлэг лого, цэсийн нэрс `site.tsx` файлд байна. `/about/` нь нүүр хуудасны хуучин холбоос хэвээр байна.
+Хэрэглэгчийн өгөгдлийг өөрчилсөн үед `content/` доторх JSON файл шинэчлэгдэхгүй:
+өгөгдлийн жинхэнэ эх нь MongoDB дахь `site_pages` юм.
+Database тохиргоогүй эсвэл database түр тасарсан тохиолдолд нийтийн хуудсууд
+bundle-д хадгалсан анхны контентыг үзүүлнэ. Админ засвар хийх боломжгүй болно.
 
-## Контент засах
-
-`app/page.tsx` болон `app/*/page.tsx` — тухайн хуудасны эх контент; `public/media/` — зориулалтаар нь ангилсан зургийн файлууд; `app/site.tsx` — нийтлэг layout; `app/globals.css` — дизайн, responsive тохиргоо. `migration-report.json` — импортын бүртгэл. Энгийн зургууд томруулах үйлдэлгүй; видео болон гадаад холбоос анхны платформ дээр нээгдэнэ. Видео контентууд гадаад платформоос ачаалагдана, видео файлыг хуулж хадгалаагүй.
-
-### Зургийн хавтасны бүтэц
-
-```text
-public/media/
-├── logos/            # Нийтлэг лого
-├── banners/          # Хуудасны баннер
-├── home/             # Нүүр хуудасны зураг
-├── company/          # Компанийн зураг
-├── team/             # Хамт олны зураг
-├── sponsors/         # Ивээн тэтгэгчийн зураг, placeholder
-├── fashion-fitness/  # Fashion and Fitness зураг
-├── partnership/      # Хамтын ажиллагааны зураг
-└── archive/          # Одоогийн кодод лавлагаагүй эх зураг
-```
-
-Зураг нэмэхдээ тохирох хавтаст файлаа байрлуулна. Хуудасны өгөгдөлд `src: "home/filename.jpg"` гэх мэт `public/media/`-аас харьцангуй зам бичнэ. JSX-д `media('sponsors/filename.png')` гэж ашиглана. `media()` нь GitHub Pages-ийн base path-ийг автоматаар нэмж өгдөг.
-
-## GitHub Pages
-
-Шинэ repository үүсгээд төслийн үндэс хавтсыг push хийнэ. `.github/workflows/deploy.yml` бэлэн. Settings → Pages → Source → GitHub Actions сонгоно. Workflow нь repository base path-ийг тохируулж, статик export-ыг нийтэлнэ.
+## 8. Build болон шалгалтууд
 
 ```bash
-git init
-git add .
-git commit -m "Migrate Hello Ulaanbaatar website"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/hello-ulaanbaatar.git
-git push -u origin main
+npm run test
+npm run typecheck
+npm run build
+npm run start
 ```
 
-## Нийтлэхийн өмнө
+### GitHub Pages тухай
 
-- Эх архивт байсан хамтын ажиллагааны болон Fashion & Fitness-ийн баримтын зургуудыг эзэмшигчийн хувьд нийтэд байршуулж болох эсэхийг шалгана уу. Нууц/хувийн мэдээлэл байвал нийтлэхээс өмнө хасах буюу далдлах хэрэгтэй.
-- Эх сайтын бичвэрийг баримтаар нь хадгалсан; зарим үг, албан тушаалын бичлэг, огноо, холбоо барих мэдээллийг нийтлэхийн өмнө нягтална уу.
-- npm registry DNS хязгаарлалтаас болж энд dependency суулгах, Next.js build ажиллуулах боломжгүй байсан. GitHub Actions эсвэл локал компьютерт build-ээ шалгана уу.
+Энэ branch-ийн `output: 'export'` тохиргоог арилгасан, учир нь MongoDB болон
+админ API-д Node.js сервер шаардлагатай. GitHub Pages статик хостинг дээр энэ
+серверийн хувилбар ажиллахгүй. Одоогийн GitHub Pages сайтаа хэвээр үлдээхийн тулд
+локал branch-ийг **main руу нэгтгэхгүйгээр** ажиллуулна. Серверийн хостинг руу
+шилжихээр шийдсэн үед deployment-ийг тусад нь тохируулна.
