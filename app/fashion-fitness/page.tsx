@@ -6,8 +6,8 @@ export const metadata:Metadata={title:"Fashion and Fitness | Сайн уу Ул�
 
 
 // Fashion and Fitness
-export default function FashionFitnessPage(){
- const page=getPageContent('fashion-fitness');
+export default async function FashionFitnessPage(){
+ const page=await getPageContent('fashion-fitness');
  return <Site page={page}>
   <PageSections page={page}/>
  </Site>;

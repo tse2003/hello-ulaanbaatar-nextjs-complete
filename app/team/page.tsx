@@ -6,8 +6,8 @@ export const metadata:Metadata={title:"Хамт олон | Сайн уу Ула�
 
 
 // Хамт олон
-export default function TeamPage(){
- const page=getPageContent('team');
+export default async function TeamPage(){
+ const page=await getPageContent('team');
  return <Site page={page}>
   <PageSections page={page}/>
  </Site>;

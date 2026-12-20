@@ -1,4 +1,4 @@
-name: Check Next.js static build
+name: Check Next.js server build
 on:
   pull_request:
   push:

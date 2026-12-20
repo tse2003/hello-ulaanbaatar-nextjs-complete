@@ -5,8 +5,8 @@ import {Site, type SitePage, media} from '../site';
 export const metadata:Metadata={title:"Ивээн тэтгэгч | Сайн уу Улаанбаатар"};
 
 
-export default function SponsorsPage(){
- const page=getPageContent('sponsors');
+export default async function SponsorsPage(){
+ const page=await getPageContent('sponsors');
  return <Site page={page}>
   {[true,false].map(featured=>{
    const id=featured?'general-sponsors-title':'sponsors-title';

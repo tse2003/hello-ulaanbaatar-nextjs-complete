@@ -6,8 +6,8 @@ export const metadata:Metadata={title:"Компанийн тухай | Сайн 
 
 
 // Компанийн тухай
-export default function CompanyPage(){
- const page=getPageContent('company');
+export default async function CompanyPage(){
+ const page=await getPageContent('company');
  return <Site page={page}>
   <div className="stats">{page.stats?.map((stat,i)=><div key={i}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
   <PageSections page={page}/>
