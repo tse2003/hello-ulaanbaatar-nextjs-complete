@@ -24,7 +24,7 @@ npm ci
 |---|---|
 | MONGODB_URI | Atlas-ийн нууц connection string |
 | MONGODB_DB | hello_ulaanbaatar |
-| ADMIN_PASSWORD | Өөрийн хүчтэй, дор хаяж 12 тэмдэгттэй нууц үг |
+| ADMIN_PASSWORD | Өөрийн хүчтэй, дор хаяж 12 тэмдэгттэй нууц үг; зөвхөн хувийн туршилтад санамсаргүй 8 оронтой PIN |
 | ADMIN_SESSION_SECRET | Дор хаяж 32 тэмдэгт бүхий санамсаргүй secret |
 
 Session secret үүсгэх:
@@ -73,3 +73,5 @@ npm run typecheck
 npm run build
 npm start
 ```
+
+8 оронтой PIN ашиглавал 15 минут тутамд нэг IP-ээс 5, бүх IP-ээс нийт 10 нэвтрэх оролдлого зөвшөөрнө. Нийтийн зориулалтын production админд хүчтэй нууц үг болон нэмэлт баталгаажуулалт ашиглахыг зөвлөж байна.
