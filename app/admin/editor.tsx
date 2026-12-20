@@ -33,7 +33,7 @@ export function LogoutButton() {
   return <span><button type="button" className="admin-btn outline" onClick={logout} disabled={busy}>Гарах</button>{error && <span role="alert" className="admin-error">{error}</span>}</span>;
 }
 
-export function LoginPanel({ configured }: { configured: boolean }) {
+export function LoginPanel({ configured, pinMode }: { configured: boolean; pinMode: boolean }) {
   const router = useRouter();
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,7 +51,7 @@ export function LoginPanel({ configured }: { configured: boolean }) {
       <p>Сайн уу, Улаанбаатар — контент удирдлага</p>
       {!configured ? <p className="admin-error" role="alert">Админ тохиргоо идэвхгүй байна. MONGODB_URI, ADMIN_PASSWORD, ADMIN_SESSION_SECRET-ийг серверт тохируулна уу.</p> :
         <form onSubmit={login}>
-          <label className="admin-field">Нууц үг<input type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} disabled={busy}/></label>
+          <label className="admin-field">{pinMode ? '8 оронтой PIN код' : 'Нууц үг'}<input type="password" autoComplete="current-password" inputMode={pinMode ? "numeric" : undefined} maxLength={pinMode ? 8 : undefined} pattern={pinMode ? "[0-9]{8}" : undefined} required value={password} onChange={e => setPassword(pinMode ? e.target.value.replace(/[^0-9]/g, '') : e.target.value)} disabled={busy}/></label>
           <button className="admin-btn" type="submit" disabled={busy}>{busy ? 'Нэвтэрч байна…' : 'Нэвтрэх'}</button>
         </form>}
       {error && <p className="admin-error" role="alert">{error}</p>}
