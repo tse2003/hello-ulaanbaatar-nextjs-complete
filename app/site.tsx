@@ -9,6 +9,7 @@ export {media} from '../lib/media';
 const homeSlug = 'about';
 // Shared menu labels only. Page content is defined in its own route.
 const pages = [
+  {slug:"videos",title:"Видео сан"},
   {
     "slug": "about",
     "title": "Танилцуулга"
@@ -89,7 +90,7 @@ function Hero({page}:{page:SitePage}){
  <h1>{page.hero?.heading}<br/><span>{page.hero?.accent}</span></h1>
  <p className="hero-lead">{page.hero?.lead}</p>
  <p className="hero-intro">{page.hero?.intro}</p>
- <div className="hero-buttons"><a className="button primary" href="#section-0">Нэвтрүүлэгтэй танилцах <span aria-hidden="true">→</span></a><a className="button ghost" href={channel} target="_blank" rel="noopener noreferrer"><span className="play-icon" aria-hidden="true">▶</span> Видео үзэх</a></div></div>
+ <div className="hero-buttons"><a className="button primary" href="#section-0">Нэвтрүүлэгтэй танилцах <span aria-hidden="true">→</span></a><a className="button ghost" href="/videos"><span className="play-icon" aria-hidden="true">▶</span> Видео үзэх</a></div></div>
  <figure className="hero-visual"><div className="broadcast-frame"><div className="broadcast-top"><span><i/> HELLO ULAANBAATAR</span><span>UBS TV</span></div><img className="hero-image" src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt={page.banner.alt||"Сайн уу Улаанбаатар нэвтрүүлгийн албан ёсны баннер"} fetchPriority="high"/><figcaption className="broadcast-bottom"><span className="broadcast-sun"><Sunrise/></span><div><strong>Таны өглөөний хөтөлбөр</strong><small>МЭДЭЭЛЭЛ · ТАНИН МЭДЭХҮЙ · ЯРИЛЦЛАГА</small></div></figcaption></div></figure>
  </div><div className="shell hero-bottom"><div><strong>2021</strong><span>Нэвтрүүлгийн эхлэл</span></div><div><strong>Өглөө бүр</strong><span>Мэдээ, мэдээлэл</span></div><div><strong>UBS TV</strong><span>Телевизийн хөтөлбөр</span></div></div></section>;
  return <section className="sub-hero"><div className="shell sub-grid"><div><Link className="breadcrumb" href="/">Нүүр <span> / </span></Link><span className="breadcrumb">{page.title}</span><div className="hero-edition"><Sunrise/><span>HELLO ULAANBAATAR</span><span className="edition-line"/></div><h1>{page.title}</h1><p>{captions[page.slug]}</p></div><div className="sub-art"><img src={media(page.banner.src)} width={page.banner.width} height={page.banner.height} alt={page.banner.alt||`${page.title} — эх сайтын баннер`} fetchPriority="high"/></div></div></section>;
