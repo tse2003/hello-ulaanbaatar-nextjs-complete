@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ADMIN_COOKIE, adminConfigured, issueSession, passwordMatches, sameOrigin, sessionCookieOptions } from '../../../../lib/admin-auth';
+import { ADMIN_COOKIE, adminConfigured, issueSession, passwordMatches, pinLoginEnabled, sameOrigin, sessionCookieOptions } from '../../../../lib/admin-auth';
 import { databaseConfigured } from '../../../../lib/mongodb';
 import { allowLogin } from '../../../../lib/login-limit';
 import { seedContent } from '../../../../lib/content';
@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return NextResponse.json({ error: 'Хүсэлт зөвшөөрөгдөөгүй.' }, { status: 403 });
   if (!adminConfigured() || !databaseConfigured()) return NextResponse.json({ error: 'Админ болон database-ийн тохиргоо дутуу байна.' }, { status: 503 });
   try {
-    if (!await allowLogin(request)) return NextResponse.json({ error: 'Хэт олон оролдлого. 15 минутын дараа дахин оролдоно уу.' }, { status: 429 });
+    if (!await allowLogin(request, pinLoginEnabled())) return NextResponse.json({ error: 'Хэт олон оролдлого. 15 минутын дараа дахин оролдоно уу.' }, { status: 429 });
     let body: { password?: unknown };
     try { const raw = await request.text(); if (raw.length > 4096) throw new Error(); body = JSON.parse(raw); }
     catch { return NextResponse.json({ error: 'Хүсэлт буруу байна.' }, { status: 400 }); }

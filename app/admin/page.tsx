@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
-import { ADMIN_COOKIE, adminConfigured, validSession } from '../../lib/admin-auth';
+import { ADMIN_COOKIE, adminConfigured, pinLoginEnabled, validSession } from '../../lib/admin-auth';
 import { databaseConfigured } from '../../lib/mongodb';
 import { getPageContent } from '../../lib/content';
 import { PAGE_SLUGS, type PageSlug, type SitePage } from '../../lib/content-types';
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function AdminPage() {
   const ready = adminConfigured() && databaseConfigured();
   const cookie = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!ready || !validSession(cookie)) return <LoginPanel configured={ready} />;
+  if (!ready || !validSession(cookie)) return <LoginPanel configured={ready} pinMode={pinLoginEnabled()} />;
   let pages: Record<PageSlug, SitePage>;
   try {
     pages = Object.fromEntries(await Promise.all(PAGE_SLUGS.map(async slug => [slug, await getPageContent(slug)]))) as Record<PageSlug, SitePage>;
