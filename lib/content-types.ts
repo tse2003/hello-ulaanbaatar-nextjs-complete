@@ -15,8 +15,3 @@ export type SitePage = {
   slug:PageSlug; title:string; eyebrow:string; banner:Block; sections:Section[]; sourceFile:string;
   sponsors?:Sponsor[]; programRows?:ProgramRow[]; weeklyRows?:WeeklyRow[]; stats?:Stat[]; hero?:HeroCopy;
 };
-export type EditablePage = { content:SitePage; revision:number };
-export type MediaOption = {src:string;name:string};
-export function isPageSlug(value:string):value is PageSlug {
-  return Object.prototype.hasOwnProperty.call(PAGE_LABELS,value);
-}

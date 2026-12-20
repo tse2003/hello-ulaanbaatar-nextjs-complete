@@ -1,4 +1,3 @@
-export const dynamic='force-dynamic';
 import {getPageContent} from '../../lib/content';
 import type {Metadata} from 'next';
 import {Site, type SitePage, media} from '../site';
@@ -6,8 +5,8 @@ import {Site, type SitePage, media} from '../site';
 export const metadata:Metadata={title:"Ивээн тэтгэгч | Сайн уу Улаанбаатар"};
 
 
-export default async function SponsorsPage(){
- const page=await getPageContent('sponsors');
+export default function SponsorsPage(){
+ const page=getPageContent('sponsors');
  return <Site page={page}>
   {[true,false].map(featured=>{
    const id=featured?'general-sponsors-title':'sponsors-title';
