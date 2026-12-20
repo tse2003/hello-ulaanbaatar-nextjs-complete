@@ -1,8 +1,8 @@
-name: Check Next.js server build
+name: Check Next.js static build
 on:
   pull_request:
   push:
-    branches: [feature/local-mongodb-admin]
+    branches: [main]
 jobs:
   check:
     runs-on: ubuntu-latest

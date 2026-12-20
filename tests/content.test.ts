@@ -2,8 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {PAGE_SLUGS} from '../lib/content-types';
 import {defaultPage} from '../lib/default-content';
-import {validatePage,imagePath,uploadedIds,ValidationError} from '../lib/content-validation';
+import {validatePage,imagePath,ValidationError} from '../lib/content-validation';
 import {media} from '../lib/media';
+import {getPageContent} from '../lib/content';
 test('all six bundled pages are valid and preserve existing content',()=>{
  for(const slug of PAGE_SLUGS){
   const original=defaultPage(slug);
@@ -18,12 +19,14 @@ test('all nine original sponsor cards are retained',()=>{
  assert.equal(valid.sponsors?.length,9);
  assert.equal(valid.sponsors?.filter(s=>s.featured).length,2);
 });
-test('accepts an uploaded image and uses public API path',()=>{
- const page=defaultPage('company');
- const id='98765432-abcd-4567-babc-012345678901';
- page.banner.src='uploads/'+id;
- assert.deepEqual(uploadedIds(validatePage('company',page)),[id]);
- assert.equal(media(page.banner.src),'/api/media/'+id);
+test('serves the same bundled content without a server or database',()=>{
+ for(const slug of PAGE_SLUGS) assert.deepEqual(getPageContent(slug),defaultPage(slug));
+ const banner=defaultPage('company').banner.src!;
+ assert.equal(imagePath(banner),banner);
+ assert.equal(media(banner),(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/media/'+banner);
+});
+test('rejects former upload-only paths',()=>{
+ assert.throws(()=>imagePath('uploads/98765432-abcd-4567-babc-012345678901'),ValidationError);
 });
 test('rejects traversal, external and dangerous links, and invalid structure',()=>{
  assert.throws(()=>imagePath('../../secret'),ValidationError);

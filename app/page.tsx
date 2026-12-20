@@ -1,4 +1,3 @@
-export const dynamic='force-dynamic';
 import {getPageContent} from '../lib/content';
 import Link from 'next/link';
 import {Site, type SitePage, SectionContent, QuickLinks, route, media} from './site';
@@ -100,8 +99,8 @@ function WeeklySchedule({page}:{page:SitePage}){
 }
 
 // Нүүр — нэвтрүүлгийн танилцуулга.
-export default async function HomePage(){
- const page=await getPageContent('about');
+export default function HomePage(){
+ const page=getPageContent('about');
  return <Site page={page}>
   <QuickLinks/>
   {page.sections.map((section,index)=>{

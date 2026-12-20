@@ -2,7 +2,6 @@ import {defaultPage} from './default-content';
 import type {Block,PageSlug,SitePage} from './content-types';
 import staticPaths from '../content/media.json';
 const knownMedia=new Set(staticPaths);
-export const UPLOAD_ID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export class ValidationError extends Error {}
 function fail(message:string):never {throw new ValidationError(message);}
 function obj(v:unknown):Record<string,unknown> {
@@ -30,7 +29,7 @@ function url(v:unknown) {
 }
 export function imagePath(v:unknown) {
   const value=str(v,300,true);
-  if(!knownMedia.has(value)&&!(value.startsWith('uploads/')&&UPLOAD_ID.test(value.slice(8)))) fail('Зургийн файлыг жагсаалтаас сонгоно уу.');
+  if(!knownMedia.has(value)) fail('Зургийн файлыг жагсаалтаас сонгоно уу.');
   return value;
 }
 function block(v:unknown):Block {
@@ -63,8 +62,4 @@ export function validatePage(slug:PageSlug,input:unknown):SitePage {
   if(slug==='company') result.stats=arr(p.stats,10).map(v=>{const r=obj(v);return {value:str(r.value,100,true),label:str(r.label,200,true)};});
   if(slug==='sponsors') result.sponsors=arr(p.sponsors,100).map(v=>{const r=obj(v);return {name:str(r.name,200,true),src:imagePath(r.src),featured:boolean(r.featured)};});
   return result;
-}
-export function uploadedIds(page:SitePage) {
-  const values=[page.banner.src,...page.sections.flatMap(s=>s.columns.flatMap(c=>c.map(b=>b.src))),...(page.sponsors??[]).map(s=>s.src)];
-  return [...new Set(values.filter((v):v is string=>Boolean(v?.startsWith('uploads/'))).map(v=>v.slice(8)))];
 }
