@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 export const metadata: Metadata = {
  title: 'Сайн уу, Улаанбаатар | UBS TV',
  description: 'Өглөөг мэдээлэл, урам зориг, шинэ санаагаар эхлүүлэх UBS телевизийн өглөөний хөтөлбөр.',

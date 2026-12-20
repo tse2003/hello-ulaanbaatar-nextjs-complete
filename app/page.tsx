@@ -99,8 +99,8 @@ function WeeklySchedule({page}:{page:SitePage}){
 }
 
 // Нүүр — нэвтрүүлгийн танилцуулга.
-export default function HomePage(){
- const page=getPageContent('about');
+export default async function HomePage(){
+ const page=await getPageContent('about');
  return <Site page={page}>
   <QuickLinks/>
   {page.sections.map((section,index)=>{

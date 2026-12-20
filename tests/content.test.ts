@@ -19,11 +19,11 @@ test('all nine original sponsor cards are retained',()=>{
  assert.equal(valid.sponsors?.length,9);
  assert.equal(valid.sponsors?.filter(s=>s.featured).length,2);
 });
-test('serves the same bundled content without a server or database',()=>{
- for(const slug of PAGE_SLUGS) assert.deepEqual(getPageContent(slug),defaultPage(slug));
+test('serves the same bundled content without a configured database',async()=>{
+ for(const slug of PAGE_SLUGS) assert.deepEqual(await getPageContent(slug),defaultPage(slug));
  const banner=defaultPage('company').banner.src!;
  assert.equal(imagePath(banner),banner);
- assert.equal(media(banner),(process.env.NEXT_PUBLIC_BASE_PATH||'')+'/media/'+banner);
+ assert.equal(media(banner),'/media/'+banner);
 });
 test('rejects former upload-only paths',()=>{
  assert.throws(()=>imagePath('uploads/98765432-abcd-4567-babc-012345678901'),ValidationError);

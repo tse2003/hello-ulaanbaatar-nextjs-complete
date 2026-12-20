@@ -6,8 +6,8 @@ export const metadata:Metadata={title:"Хамтын ажиллагаа | Сай�
 
 
 // Хамтын ажиллагаа
-export default function PartnershipPage(){
- const page=getPageContent('partnership');
+export default async function PartnershipPage(){
+ const page=await getPageContent('partnership');
  return <Site page={page}>
   <PageSections page={page}/>
  </Site>;
