@@ -25,9 +25,9 @@ function YouTubeChannel({page}:{page:SitePage}){
     </div>
     <h2 id="youtube-channel-title">{heading?.text}</h2>
     <p>{description?.text}</p>
-    <a className="youtube-channel-button" href={link?.href} target="_blank" rel="noopener noreferrer">
+    <a className="youtube-channel-button" href="/videos">
      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M9 5.5v13l10-6.5z"/></svg>
-     {link?.text}
+     Видео сан үзэх
      <span aria-hidden="true">↗</span>
     </a>
    </div>
