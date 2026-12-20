@@ -2,15 +2,17 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypt
 
 export const ADMIN_COOKIE = 'hello_ub_admin';
 const SESSION_SECONDS = 8 * 60 * 60;
+const PIN_PATTERN = /^\d{8}$/;
 
 function config() {
   const password = process.env.ADMIN_PASSWORD;
   const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!password || password.length < 12 || !secret || secret.length < 32) return null;
+  if (!password || (!PIN_PATTERN.test(password) && password.length < 12) || !secret || secret.length < 32) return null;
   return { password, secret };
 }
 
 export function adminConfigured() { return config() !== null; }
+export function pinLoginEnabled() { const credentials = config(); return Boolean(credentials && PIN_PATTERN.test(credentials.password)); }
 
 function digest(value: string) { return createHash('sha256').update(value).digest(); }
 export function passwordMatches(value: unknown) {
